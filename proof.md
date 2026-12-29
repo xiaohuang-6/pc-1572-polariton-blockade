@@ -65,12 +65,12 @@ with $\delta = \omega_c - \omega_x$, $\Omega_R = 2g$, and lower-polariton operat
      smooth across $r=1$ with $x^*(1) = 3/4$ ($\max f_{\mathrm{sat}} = 3\sqrt{3}/8 \approx 0.64952$, $\delta/\Omega_R = 1/\sqrt{3}$), $x^*(10) = 0.57012$, $\lim_{r\to 0} x^* = 1$, and $\lim_{r\to\infty} x^* = 1/2$.
 3. **EID exceptional-point collapse and diagnostic sign theorem:** From the complex coupled-oscillator eigenvalues printed in Wang et al. (`arXiv:2411.16635`),
    $$E_\pm = \frac{E_X + E_c}{2} - \frac{i(\gamma_X + \gamma_c)}{4} \pm \sqrt{g^2 + \frac{1}{4}\left[\delta - i\frac{\gamma_c - \gamma_X}{2}\right]^2},$$
-   at $\delta = 0$ the exceptional point occurs at $\gamma_X - \gamma_c = 4g$ (`68.6 meV` for Wang et al.'s $g=16.8\;\mathrm{meV}$, $\gamma_c=1.4\;\mathrm{meV}$). Expanding at balanced damping $\gamma_X = \gamma_c$ gives $\partial^2 \mathrm{Re}(E_{\mathrm{LP}})/\partial\gamma_X^2 = +1/(16g)$ (blueshift) and $\partial^2 \mathrm{Re}(E_{\mathrm{UP}})/\partial\gamma_X^2 = -1/(16g)$ (redshift)—opposite signs, cleanly distinguishing EID/Rabi collapse from a pure repulsive Kerr shift (which blueshifts both branches). Using $E_{\mathrm{UP}} - E_{\mathrm{LP}} = 35.0\;\mathrm{meV}$ and $2g = 33.6\;\mathrm{meV}$, we infer $|\delta_{c-X}| = \sqrt{35.0^2 - 33.6^2} = 9.80\;\mathrm{meV}$ ($x = 0.6400$ for $\delta > 0$).
+   at $\delta = 0$ the exceptional point occurs at $\gamma_X - \gamma_c = 4g$ (`67.2 meV` for Wang et al.'s $g=16.8\;\mathrm{meV}$, corresponding to $\gamma_X = 68.6\;\mathrm{meV}$ when $\gamma_c=1.4\;\mathrm{meV}$, where the coalesced LP/UP FWHM is $(\gamma_X+\gamma_c)/2 = 35.0\;\mathrm{meV}$). Expanding at balanced damping $\gamma_X = \gamma_c$ gives $\partial^2 \mathrm{Re}(E_{\mathrm{LP}})/\partial\gamma_X^2 = +1/(16g)$ (blueshift) and $\partial^2 \mathrm{Re}(E_{\mathrm{UP}})/\partial\gamma_X^2 = -1/(16g)$ (redshift)—opposite signs, cleanly distinguishing EID/Rabi collapse from a pure repulsive Kerr shift (which blueshifts both branches). Using $E_{\mathrm{UP}} - E_{\mathrm{LP}} = 35.0\;\mathrm{meV}$ and $2g = 33.6\;\mathrm{meV}$, we infer $|\delta_{c-X}| = \sqrt{35.0^2 - 33.6^2} = 9.80\;\mathrm{meV}$ ($x = 0.6400$ for $\delta > 0$).
 4. **Exact $N=1,2$ block diagonalization:** Verified against independent ISO C++17 Jacobi diagonalization to `1.09e-14` (`data/results_t2.json`, e.g., strong Kerr $g=10, g_{XX}=2$ gives exact anharmonicity `0.469990244208404047` vs perturbative `0.5`, a `6.00%` correction; saturable trion $N_s=100$ gives `0.0500626567399966683` vs perturbative `0.0501256289338004527`).
 
 ---
 
-## Theorem 3 — Dissipative Biexciton Blockade, Liew–Savona Threshold, and Controls
+## Theorem 3 — Dissipative Biexciton Blockade, Bamba et al. (2011) Reproduction, and Controls
 
 ### 3.1 Exact Dissipative (Non-Hermitian) Biexciton Blockade
 
@@ -84,21 +84,28 @@ $$g^{(2)}(0) = \frac{1}{(1 + C_b)^2}, \qquad C_b = \frac{2g_b^2}{\gamma\gamma_b}
 
 Matching the March 2026 GaAs benchmark $g^{(2)}(0) = 0.92$ (`u_Kerr = 0.08341` vs `C_b = 0.04257` at $\gamma_b = 20\gamma$) reveals a crisp **control distinction**: pure Kerr flips sign strictly once at $\Delta = +U/4$ (`0.9201` at $\Delta=-0.5\gamma$ vs `1.0869` at $\Delta=+0.5\gamma$), whereas dissipative biexciton blockade stays strictly below unity across the core $|\Delta| \le 0.5\gamma$ (`0.9626` at both $\pm 0.5\gamma$, `0.9200` at $0$), with only a tiny dispersive $\mathrm{Re}(U_{\mathrm{eff}})$ tail crossing slightly above unity far out (`1.0025` at $\pm 2.0\gamma$).
 
-### 3.2 Exact Liew–Savona Threshold and Pure-Dephasing Fragility
+### 3.2 Reproduction of Bamba et al. (2011) for Liew–Savona Blockade and Pure-Dephasing Fragility
 
-For two symmetrically Kerr-coupled modes ($U_1 = U_2 = U$, tunneling $J$, decay $\gamma$, mode 1 driven), setting $c_{20} = 0$ yields the exact complex condition (with $d_c = -d - i/2$, $j = J/\gamma$):
+The threshold $J > \gamma/\sqrt{2}$ and closed-form optimal detuning and nonlinearity for the two-mode Liew–Savona (`arXiv:1002.4341`, *Phys. Rev. Lett.* **104**, 183601, 2010) interference blockade scheme are **known results** of **Bamba, Imamoğlu, Carusotto, and Ciuti** (*Phys. Rev. A* **83**, 021802(R), 2011, `doi:10.1103/PhysRevA.83.021802`, `arXiv:1007.1605`, Eqs. (7a)–(7b)). Here we **reproduce and cross-check** their Eqs. (7a)–(7b) in our Hamiltonian convention and add an exact $36\times 36$ Lindblad pure-dephasing fragility analysis.
+
+**Convention mapping:** Bamba et al. Eq. (1) writes $\hat{H}_{\mathrm{int}} = \sum_i U_i \hat{a}_i^\dagger\hat{a}_i^\dagger\hat{a}_i\hat{a}_i$ and detuning $\Delta E_j = E_j - \hbar\omega_p$, whereas we write $\hat{H}_{\mathrm{int}} = \sum_i \frac{U_i}{2}\hat{a}_i^\dagger\hat{a}_i^\dagger\hat{a}_i\hat{a}_i$ and $\Delta = \omega_L - \omega_{\mathrm{mode}}$, so
+$$U_{\mathrm{Bamba}} = \frac{U_{\mathrm{ours}}}{2}, \qquad \Delta E_{\mathrm{Bamba}} = -\hbar\Delta_{\mathrm{ours}}.$$
+
+For two modes with tunneling $J$, common decay $\gamma$, mode 1 driven, and symmetric Kerr $U_1 = U_2 = U_{\mathrm{ours}}$ (noting, as in Bamba et al. Eqs. (6a)–(6b), that $U_1$ cancels identically when $c_{20}=0$, so only $U_2$ enters), setting $c_{20} = 0$ yields the exact complex condition (with $d_c = -d - i/2 = \Delta E/\gamma - i/2$, $j = J/\gamma$):
 
 $$u_{\mathbb{C}} = -\frac{4 d_c^3}{2 d_c^2 + j^2}.$$
 
-Setting $\mathrm{Im}(u_{\mathbb{C}}) = 0$ produces the exact biquadratic:
+Setting $\mathrm{Im}(u_{\mathbb{C}}) = 0$ gives the biquadratic:
 
-$$4d^4 + (6j^2 + 2)d^2 + \frac{1 - 2j^2}{4} = 0.$$
+$$4d^4 + (6j^2 + 2)d^2 + \frac{1 - 2j^2}{4} = 0,$$
 
-Hence exact complete destructive interference $c_{20} = 0$ exists **if and only if $J > \gamma/\sqrt{2}$**. On the repulsive ($U > 0$) branch,
+recovering the condition of Bamba et al. (`arXiv:1007.1605`) that complete destructive interference $c_{20} = 0$ exists **if and only if $J > \gamma/\sqrt{2}$**. On the repulsive ($U > 0$) branch, our closed-form detuning and nonlinearity **reproduce Bamba et al. Eqs. (7a) and (7b)** identically (verified symbolically via Eqs. (6a)–(6b) and numerically to $<10^{-50}$ in `scripts/prove_theorem_3.py`):
 
-$$d_{\mathrm{opt}}(j) = -\frac{1}{2}\sqrt{\sqrt{9j^4 + 8j^2} - 3j^2 - 1} \xrightarrow{j\to\infty} -\frac{1}{2\sqrt{3}} \approx -0.288675.$$
+$$\Delta E_{\mathrm{opt}} = \pm\frac{1}{2}\sqrt{\sqrt{9J^4 + 8\gamma^2 J^2} - \gamma^2 - 3J^2}, \qquad U_{\mathrm{Bamba,opt}} = \frac{\Delta E_{\mathrm{opt}}(5\gamma^2 + 4\Delta E_{\mathrm{opt}}^2)}{2(2J^2 - \gamma^2)},$$
 
-Exact $36\times 36$ Lindblad solves ($N_{\mathrm{tot}}\le 2$) demonstrate extreme fragility to pure dephasing: at $J/\gamma = 3$ ($d_{\mathrm{opt}} = -0.27475$, $U_{\mathrm{opt}} = 0.08569\gamma$), $\eta_\phi = 0$ gives $g^{(2)}(0) = 1.21\times 10^{-9}$, $\eta_\phi = 0.01$ jumps to `0.5688`, $\eta_\phi = 0.05$ bunches to `1.5846`, and $\eta_\phi = 0.1$ reaches **`1.9863`** (peaking at `2.2505` near $\eta_\phi = 0.5$). Thus unconventional blockade cannot rescue a dephasing-broadened TMD cavity.
+equivalently $d_{\mathrm{opt}}(j) = -\Delta E_{\mathrm{opt}}/\gamma = -\frac{1}{2}\sqrt{\sqrt{9j^4 + 8j^2} - 3j^2 - 1}$ and $U_{\mathrm{ours,opt}} = 2 U_{\mathrm{Bamba,opt}}$. In the large-$J$ limit ($J \gg \gamma$), this reproduces Bamba et al. Eqs. (8a)–(8b): $\Delta E_{\mathrm{opt}} \simeq \gamma/(2\sqrt{3}) \approx 0.288675\gamma$ ($d_{\mathrm{opt}} \to -1/(2\sqrt{3})$) and $U_{\mathrm{Bamba,opt}} \simeq \frac{2}{3\sqrt{3}}\gamma^3/J^2$ ($U_{\mathrm{ours,opt}} \simeq \frac{4}{3\sqrt{3}}\gamma^3/J^2$). At $J/\gamma = 3$, we obtain $d_{\mathrm{opt}} = -0.27475$ ($\Delta E_{\mathrm{opt}} = +0.27475\gamma$) and $U_{\mathrm{ours,opt}} = 0.08569\gamma$, so $U_{\mathrm{Bamba,opt}} = U_{\mathrm{ours,opt}}/2 = 0.04284\gamma$, matching Bamba et al. Fig. 1(b) ($\Delta E = 0.275\gamma$, $U = 0.0428\gamma$).
+
+**Added pure-dephasing fragility analysis:** Exact $36\times 36$ Lindblad solves ($N_{\mathrm{tot}}\le 2$) quantify the scheme's extreme fragility to pure dephasing: at $J/\gamma = 3$ ($d_{\mathrm{opt}} = -0.27475$, $U_{\mathrm{ours,opt}} = 0.08569\gamma$, $U_{\mathrm{Bamba,opt}} = 0.04284\gamma$), $\eta_\phi = 0$ gives $g^{(2)}(0) = 1.21\times 10^{-9}$, $\eta_\phi = 0.01$ jumps to `0.5688`, $\eta_\phi = 0.05$ bunches to `1.5846`, and $\eta_\phi = 0.1$ reaches **`1.9863`** (peaking at `2.2505` near $\eta_\phi = 0.5$). Thus unconventional blockade cannot rescue a dephasing-broadened TMD cavity.
 
 ### 3.3 Four Control-Falsification Signatures for PC-1572
 
@@ -174,7 +181,7 @@ Independent deterministic 500,000-trial ISO C++17 Monte Carlo at $(g_0 = 0.90, N
 
 ## Dynamic Primary-Source Audit Summary
 
-`scripts/audit_literature.py` evaluates `13` `checked_by_calculation` entries directly from `data/audit_inputs.json` with zero hardcoded `verified`/`confirmed` booleans (**`11` dynamically flagged**, `2` unflagged: `AUD-02` `14.33` / `13.86` vs `14.4 ± 6.8`, `AUD-12` `0.5/0.01 = 50.0` exact), plus `16` `manual_reading_only` entries. Key flags:
+`scripts/audit_literature.py` evaluates `13` `checked_by_calculation` entries directly from `data/audit_inputs.json` with zero hardcoded `verified`/`confirmed` booleans (**`11` dynamically flagged**, `2` unflagged: `AUD-02` `14.33` / `13.86` vs `14.4 ± 6.8`, `AUD-12` `0.5/0.01 = 50.0` exact), plus `17` `manual_reading_only` entries (including `MAN-17`, Bamba et al. 2011 `arXiv:1007.1605`). Key flags:
 
 - `AUD-01` (Shang 2025): `dev1 = 10.00 ± 2.94`, `dev2 = 5.88 ± 1.04`, unweighted mean `7.94 ± 1.56` vs reported `8.0 ± 2.3` (`32.1%` error-bar difference; inverse-variance weighted mean `6.34 ± 0.98`).
 - `AUD-03` (Shang 2025): strong-coupling margins `RT_1s = 4.10 meV (2.05σ)` and `4K_2s = 3.95 meV (2.63σ)`—both below `3σ` above $(\gamma_{\mathrm{exc}}+\gamma_{\mathrm{cav}})/2$.

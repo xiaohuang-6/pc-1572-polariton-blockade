@@ -107,6 +107,10 @@
       "f_xx_at_x_opt": "0.005046761044795085"
     }
   ],
+  "eid_wang2026_g_meV": "16.8000000000",
+  "eid_wang2026_gamma_c_meV": "1.40000000000",
+  "eid_wang2026_ep_diff_meV": "67.2000000000",
+  "eid_wang2026_ep_gamma_X_meV": "68.6000000000",
   "eid_wang2026_scan": [
     {
       "gamma_X_meV": 1.0,
@@ -114,6 +118,7 @@
       "LP_shift_meV": "0.00029762168388889",
       "UP_shift_meV": "-0.00029762168388889",
       "LP_FWHM_meV": "1.2000000000000",
+      "at_EP": false,
       "past_EP": false
     },
     {
@@ -122,6 +127,7 @@
       "LP_shift_meV": "0.024124463981023",
       "UP_shift_meV": "-0.024124463981023",
       "LP_FWHM_meV": "3.2000000000000",
+      "at_EP": false,
       "past_EP": false
     },
     {
@@ -130,6 +136,7 @@
       "LP_shift_meV": "0.13814236046893",
       "UP_shift_meV": "-0.13814236046893",
       "LP_FWHM_meV": "5.7000000000000",
+      "at_EP": false,
       "past_EP": false
     },
     {
@@ -138,6 +145,7 @@
       "LP_shift_meV": "0.65634799681311",
       "UP_shift_meV": "-0.65634799681311",
       "LP_FWHM_meV": "10.700000000000",
+      "at_EP": false,
       "past_EP": false
     },
     {
@@ -146,6 +154,7 @@
       "LP_shift_meV": "3.0480001454334",
       "UP_shift_meV": "-3.0480001454334",
       "LP_FWHM_meV": "20.700000000000",
+      "at_EP": false,
       "past_EP": false
     },
     {
@@ -154,6 +163,7 @@
       "LP_shift_meV": "8.5770139243703",
       "UP_shift_meV": "-8.5770139243703",
       "LP_FWHM_meV": "30.700000000000",
+      "at_EP": false,
       "past_EP": false
     },
     {
@@ -161,8 +171,9 @@
       "rabi_splitting_meV": "0",
       "LP_shift_meV": "16.800000000000",
       "UP_shift_meV": "-16.800000000000",
-      "LP_FWHM_meV": "nan",
-      "past_EP": true
+      "LP_FWHM_meV": "35.000000000000",
+      "at_EP": true,
+      "past_EP": false
     }
   ],
   "wang2026_inferred_detuning_meV": "9.80000000000",

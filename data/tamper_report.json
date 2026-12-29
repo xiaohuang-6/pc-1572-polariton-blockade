@@ -1,6 +1,6 @@
 {
-  "total": 28,
-  "rejected": 28,
+  "total": 32,
+  "rejected": 32,
   "tests": [
     {
       "test": "T1_corrupt_radiative_sign_plus_u_half",
@@ -112,6 +112,22 @@
     },
     {
       "test": "CLI_refuses_PYTHONOPTIMIZE_1",
+      "rejected": true
+    },
+    {
+      "test": "T2_eid_ep_confuse_4g_diff_with_gammaX",
+      "rejected": true
+    },
+    {
+      "test": "T2_eid_ep_drop_gamma_c_in_gammaX",
+      "rejected": true
+    },
+    {
+      "test": "T3_bamba_2011_drop_factor_2_in_U_opt",
+      "rejected": true
+    },
+    {
+      "test": "T3_bamba_2011_flip_detuning_sign_eq7a",
       "rejected": true
     }
   ]

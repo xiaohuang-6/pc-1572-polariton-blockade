@@ -14,16 +14,22 @@ fi
 PY_VER="$(python3 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')"
 echo "Using python3 ($PY_VER)"
 
-# 1. Verify python3 -O and PYTHONOPTIMIZE=1 refusal directly
-if python3 -O scripts/prove_theorem_1.py >/dev/null 2>&1; then
-  echo "ERROR: python3 -O was NOT refused!" >&2
+# 1. Verify python3 -O and PYTHONOPTIMIZE=1 refusal directly (must exit 2)
+set +e
+python3 -O scripts/prove_theorem_1.py >/dev/null 2>&1
+RC_O=$?
+PYTHONOPTIMIZE=1 python3 scripts/prove_theorem_1.py >/dev/null 2>&1
+RC_ENV=$?
+set -e
+if [[ "$RC_O" -ne 2 ]]; then
+  echo "ERROR: python3 -O returned $RC_O (expected 2)!" >&2
   exit 1
 fi
-if PYTHONOPTIMIZE=1 python3 scripts/prove_theorem_1.py >/dev/null 2>&1; then
-  echo "ERROR: PYTHONOPTIMIZE=1 was NOT refused!" >&2
+if [[ "$RC_ENV" -ne 2 ]]; then
+  echo "ERROR: PYTHONOPTIMIZE=1 returned $RC_ENV (expected 2)!" >&2
   exit 1
 fi
-echo "OPT_REFUSAL OK"
+echo "OPT_REFUSAL OK (exit 2)"
 
 # 2. Run all 5 certified theorems + dynamic primary-source audit
 python3 -B scripts/prove_theorem_1.py
@@ -40,7 +46,7 @@ g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic scripts/crosscheck.cpp -o "$T
 "$TMPBIN"
 python3 -B scripts/compare_cpp.py
 
-# 4. Run 28 adversarial math/code, CLI-refusal, and manifest tamper tests
+# 4. Run 32 adversarial math/code, CLI-refusal, and manifest tamper tests
 python3 -B scripts/tamper_tests.py
 
 # 5. Verify manifest.json SHA-256 hashes (if manifest exists)

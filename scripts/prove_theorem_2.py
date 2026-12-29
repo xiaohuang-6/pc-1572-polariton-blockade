@@ -11,7 +11,8 @@ import sys
 from pathlib import Path
 
 if not __debug__ or sys.flags.optimize != 0 or os.environ.get("PYTHONOPTIMIZE", ""):
-    raise RuntimeError("Optimization flags (-O / PYTHONOPTIMIZE) are refused.")
+    sys.stderr.write("ERROR: Optimization flags (-O / PYTHONOPTIMIZE) are refused.\n")
+    sys.exit(2)
 
 import flint
 import mpmath as mp
@@ -105,14 +106,25 @@ def main() -> None:
     d2_re_lp = sp.simplify(sp.re(sp.diff(E_lp_zero_del, gx, 2)).subs(gx, gc))
     d2_re_up = sp.simplify(sp.re(sp.diff(E_up_zero_del, gx, 2)).subs(gx, gc))
     assert d2_re_lp == 1 / (16 * g_sym) and d2_re_up == -1 / (16 * g_sym), (d2_re_lp, d2_re_up)
-    # Compare pure EID shift with Wang et al. 2026 numbers (g = 16.8 meV, gamma_c = 1.4 meV, gamma_X = 1.0 -> 30 meV)
+    # Compare pure EID shift with Wang et al. 2026 numbers (g = 16.8 meV, gamma_c = 1.4 meV, gamma_X = 1.0 -> 68.6 meV)
     eid_rows = []
     g_w = flint.arb("16.8")
     gc_w = flint.arb("1.4")
+    ep_diff_w = 4 * g_w
+    ep_gx_w = gc_w + ep_diff_w
+    assert abs(ep_diff_w - flint.arb("67.2")) < flint.arb("1e-20")
+    assert abs(ep_gx_w - flint.arb("68.6")) < flint.arb("1e-20")
     for gx_s in ["1.0", "5.0", "10.0", "20.0", "40.0", "60.0", "68.6"]:
         gx_a = flint.arb(gx_s)
         disc = g_w * g_w - (gx_a - gc_w) ** 2 / 16
-        if disc >= 0:
+        at_ep = bool(disc.contains(0))
+        if at_ep:
+            rabi_half = flint.arb(0)
+            shift_lp = g_w
+            shift_up = -g_w
+            lw_lp = (gx_a + gc_w) / 2
+            ep_flag = False
+        elif disc > 0:
             rabi_half = disc.sqrt()
             shift_lp = g_w - rabi_half  # blueshift of LP (positive)
             shift_up = rabi_half - g_w  # redshift of UP (negative)
@@ -130,6 +142,7 @@ def main() -> None:
             "LP_shift_meV": arb_str(shift_lp, 14),
             "UP_shift_meV": arb_str(shift_up, 14),
             "LP_FWHM_meV": arb_str(lw_lp, 14),
+            "at_EP": at_ep,
             "past_EP": ep_flag,
         })
 
@@ -274,6 +287,10 @@ def main() -> None:
             "d2_Re_EUP_dgammaX2_at_balanced": str(d2_re_up),
         },
         "hopfield_table": hopfield_table,
+        "eid_wang2026_g_meV": arb_str(g_w, 12),
+        "eid_wang2026_gamma_c_meV": arb_str(gc_w, 12),
+        "eid_wang2026_ep_diff_meV": arb_str(ep_diff_w, 12),
+        "eid_wang2026_ep_gamma_X_meV": arb_str(ep_gx_w, 12),
         "eid_wang2026_scan": eid_rows,
         "wang2026_inferred_detuning_meV": arb_str(delta_w, 12),
         "wang2026_inferred_x_if_pos_det": arb_str(x_wang, 12),
@@ -281,7 +298,7 @@ def main() -> None:
         "cpp_reference_blocks": cpp_refs,
     }
     out_path.write_text(json.dumps(res, indent=2) + "\n")
-    print(f"T2 OK: x_opt(r=1)=3/4, x_opt(r=10)={hopfield_table[6]['x_opt_sat']}, EID EP=68.6 meV, N2_strong_anh={block_checks[4]['anharmonicity_exact']}")
+    print(f"T2 OK: x_opt(r=1)=3/4, x_opt(r=10)={hopfield_table[6]['x_opt_sat']}, EID EP diff=4g={arb_str(ep_diff_w, 6)} meV (gamma_X={arb_str(ep_gx_w, 6)} meV at gamma_c={arb_str(gc_w, 6)} meV), N2_strong_anh={block_checks[4]['anharmonicity_exact']}")
 
 
 if __name__ == "__main__":

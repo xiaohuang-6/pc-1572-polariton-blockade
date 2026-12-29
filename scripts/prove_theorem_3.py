@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Theorem 3: Exact dissipative (non-Hermitian) biexciton polariton blockade,
-Liew-Savona unconventional two-mode interference blockade, pure-dephasing
-fragility, and four mandatory control-falsification theorems for PC-1572.
+reproduction of Bamba et al. (2011) [arXiv:1007.1605, Eqs. (7a)-(7b)] for the
+Liew-Savona (2010) unconventional two-mode interference scheme with added
+36x36 Lindblad pure-dephasing fragility analysis, and four control-falsification
+signatures for PC-1572.
 """
 from __future__ import annotations
 
@@ -11,7 +13,8 @@ import sys
 from pathlib import Path
 
 if not __debug__ or sys.flags.optimize != 0 or os.environ.get("PYTHONOPTIMIZE", ""):
-    raise RuntimeError("Optimization flags (-O / PYTHONOPTIMIZE) are refused.")
+    sys.stderr.write("ERROR: Optimization flags (-O / PYTHONOPTIMIZE) are refused.\n")
+    sys.exit(2)
 
 import flint
 import mpmath as mp
@@ -182,11 +185,14 @@ def main() -> None:
     assert float(plateau_table[2]["g2_kerr_matched"]) < 1.0 < float(plateau_table[6]["g2_kerr_matched"])
 
     # ------------------------------------------------------------------
-    # 2. Exact Liew-Savona (2010) unconventional two-mode blockade
-    #    Mode 1 driven & Kerr nonlinear, Mode 2 auxiliary linear, coupling J, both decay at gamma
-    #    H = -Delta (a1^dag a1 + a2^dag a2) + J(a1^dag a2 + a2^dag a1)
-    #        + (U/2) a1^dag^2 a1^2 + F(a1^dag + a1)
-    #    Solve c20 = 0 exactly!
+    # 2. Reproduction of Bamba, Imamoglu, Carusotto & Ciuti (PRA 83, 021802(R),
+    #    2011; arXiv:1007.1605, Eqs. (7a)-(7b)) explaining the Liew-Savona
+    #    (PRL 104, 183601, 2010; arXiv:1002.4341) two-mode interference scheme.
+    #    Convention mapping (Bamba Eq. (1) vs ours):
+    #      H_int,Bamba = U_i a_i^dag^2 a_i^2  vs  H_int,ours = (U/2) a_i^dag^2 a_i^2
+    #        => U_Bamba = U_ours / 2
+    #      DeltaE_Bamba = E - hbar*omega_p  vs  Delta_ours = omega_L - omega_mode
+    #        => DeltaE_Bamba = -Delta_ours
     # ------------------------------------------------------------------
     J = sp.Symbol("J", positive=True)
     # Single-photon amplitudes (c10, c01):
@@ -264,9 +270,22 @@ def main() -> None:
     im_biquad = sp.expand(sp.im(-4 * dc_s**3 * sp.conjugate(2 * dc_s**2 + j_sym**2)))
     expected_biquad = 4 * d_sym**4 + (6 * j_sym**2 + 2) * d_sym**2 + (1 - 2 * j_sym**2) / 4
     assert sp.simplify(im_biquad - expected_biquad) == 0, f"Biquadratic mismatch: {im_biquad}"
-    # Closed-form optimal detuning (repulsive U > 0 branch has d_opt < 0):
+    # Closed-form optimal detuning (repulsive U > 0 branch has d_opt < 0),
+    # reproducing Bamba et al. (2011), arXiv:1007.1605, Eqs. (7a)-(7b):
     d_opt_ls_expr = -sp.sqrt(sp.sqrt(9 * j_sym**4 + 8 * j_sym**2) - 3 * j_sym**2 - 1) / 2
     assert sp.simplify(expected_biquad.subs(d_sym, d_opt_ls_expr)) == 0
+    # Verify exact equivalence with Bamba et al. (2011) Eqs. (6a)-(6b), (7a)-(7b), and (8a)-(8b)
+    # (setting gamma = 1, DeltaE = -d, U_Bamba = U_ours / 2):
+    j_pos = sp.Symbol("j_pos", positive=True)
+    dE_bamba_7a = sp.sqrt(sp.sqrt(9 * j_pos**4 + 8 * j_pos**2) - 1 - 3 * j_pos**2) / 2
+    u_bamba_7b = dE_bamba_7a * (5 + 4 * dE_bamba_7a**2) / (2 * (2 * j_pos**2 - 1))
+    assert sp.simplify(dE_bamba_7a + d_opt_ls_expr.subs(j_sym, j_pos)) == 0
+    bamba_6a = (3 * dE_bamba_7a + u_bamba_7b) - 4 * dE_bamba_7a**2 * (dE_bamba_7a + u_bamba_7b) - 2 * j_pos**2 * u_bamba_7b
+    bamba_6b = 12 * dE_bamba_7a**2 + 8 * dE_bamba_7a * u_bamba_7b - 1
+    assert sp.simplify(bamba_6a) == 0, f"Bamba Eq. (6a) residual: {bamba_6a}"
+    assert sp.simplify(bamba_6b) == 0, f"Bamba Eq. (6b) residual: {bamba_6b}"
+    assert sp.simplify(sp.limit(dE_bamba_7a, j_pos, sp.oo) - 1 / (2 * sp.sqrt(3))) == 0
+    assert sp.simplify(sp.limit(j_pos**2 * u_bamba_7b, j_pos, sp.oo) - 2 / (3 * sp.sqrt(3))) == 0
     # Verify exact threshold J = gamma / sqrt(2) gives d_opt = 0, and large-J limit is -1/(2*sqrt(3))
     assert sp.simplify(d_opt_ls_expr.subs(j_sym, 1 / sp.sqrt(2))) == 0
     lim_d_inf = sp.limit(d_opt_ls_expr, j_sym, sp.oo)
@@ -275,14 +294,21 @@ def main() -> None:
     # Verify sub-threshold j = 0.5 has strictly positive biquadratic (no real root)
     assert float(expected_biquad.subs({j_sym: sp.Rational(1, 2), d_sym: 0})) > 0
 
-    # Compute exact Liew-Savona optimal (d_opt, u_opt) for J/gamma > 1/sqrt(2)
+    # Compute exact Bamba et al. (2011) Eqs. (7a)-(7b) optimal (d_opt, u_opt) for J/gamma > 1/sqrt(2)
     ls_table = []
     ls_re_fn = sp.lambdify((d_sym, j_sym), u_ls_re, modules="mpmath")
     for jv in [0.8, 1.0, 2.0, 3.0, 5.0, 10.0]:
         jm = mp.mpf(str(jv))
         d_root = -mp.sqrt(mp.sqrt(9 * jm**4 + 8 * jm**2) - 3 * jm**2 - 1) / 2
+        dE_bamba = -d_root
+        u_bamba = dE_bamba * (5 + 4 * dE_bamba**2) / (2 * (2 * jm**2 - 1))
         u_root = ls_re_fn(d_root, jm)
         assert u_root > 0, f"Expected repulsive U > 0 at j={jv}, got {u_root}"
+        assert abs(u_root - 2 * u_bamba) < mp.mpf("1e-50"), f"Bamba Eq. (7b) mismatch at j={jv}"
+        if jv == 3.0:
+            # Matches Bamba et al. (2011) Fig. 1(b): DeltaE = 0.275*gamma, U_Bamba = 0.0428*gamma
+            assert abs(dE_bamba - mp.mpf("0.275")) < mp.mpf("1e-3")
+            assert abs(u_bamba - mp.mpf("0.0428")) < mp.mpf("1e-4")
         # Verify c20 == 0 in 80-dps mpmath
         c20_v = complex(mp.mpc(c20_check.subs({d_sym: d_root, u_sym: u_root, j_sym: jm}).evalf(60)))
         assert abs(c20_v) < 1e-45, f"c20 not zero: {c20_v}"
@@ -355,6 +381,8 @@ def main() -> None:
             "J_over_gamma": jv,
             "Delta_opt_over_gamma": mp.nstr(d_root, 16),
             "U_opt_over_gamma": mp.nstr(u_root, 16),
+            "DeltaE_opt_Bamba_over_gamma": mp.nstr(dE_bamba, 16),
+            "U_opt_Bamba_over_gamma": mp.nstr(u_bamba, 16),
             "pure_dephasing_g2": fragility if fragility else None,
         })
 
@@ -369,10 +397,15 @@ def main() -> None:
             "U_eff_biexciton": str(U_eff),
             "g2_dissipative_resonant_U0": str(g2_coop_expected),
             "cooperativity_definition": "C_b = 2 * g_b^2 / (gamma * gamma_b)  (for <b|H|2> = g_b)",
+            "bamba_2011_citation": "Bamba, Imamoglu, Carusotto & Ciuti, Phys. Rev. A 83, 021802(R) (2011), arXiv:1007.1605 (Eqs. (7a)-(7b))",
+            "bamba_2011_convention": "U_Bamba = U_ours / 2 (H_int = U a^dag^2 a^2 vs (U/2) a^dag^2 a^2); DeltaE_Bamba = -Delta_ours",
+            "bamba_2011_eq7a_dE_opt": str(dE_bamba_7a),
+            "bamba_2011_eq7b_U_opt": str(u_bamba_7b),
+            "bamba_2011_eq8_large_J": "DeltaE_opt ~ gamma/(2*sqrt(3)), U_Bamba_opt ~ 2*gamma^3/(3*sqrt(3)*J^2) (U_ours_opt ~ 4*gamma^3/(3*sqrt(3)*J^2))",
             "liew_savona_exact_U_complex": str(-4 * dc_s**3 / (2 * dc_s**2 + j_sym**2)),
-            "liew_savona_threshold": "J > gamma / sqrt(2) (exact: biquadratic 4 d^4 + (6 j^2 + 2) d^2 + (1 - 2 j^2)/4 = 0)",
+            "liew_savona_threshold": "J > gamma / sqrt(2) (reproduces Bamba et al. 2011, arXiv:1007.1605, Eqs. (7a)-(7b); biquadratic 4 d^4 + (6 j^2 + 2) d^2 + (1 - 2 j^2)/4 = 0)",
             "liew_savona_d_opt_repulsive": str(d_opt_ls_expr),
-            "liew_savona_large_J_Delta_opt": "+/- 1/(2*sqrt(3)) * gamma (negative for U > 0)",
+            "liew_savona_large_J_Delta_opt": "+/- 1/(2*sqrt(3)) * gamma (negative for U > 0; reproduces Bamba et al. Eq. (8a))",
         },
         "dissipative_lindblad_16x16_checks": diss_checks,
         "max_dissipative_diff": arb_str(max_diss_diff, 8),
@@ -392,7 +425,7 @@ def main() -> None:
         },
     }
     out_path.write_text(json.dumps(res, indent=2) + "\n")
-    print(f"T3 OK: max_diss_diff={arb_str(max_diss_diff, 6)}, J=3 LS U_opt={j3_row['U_opt_over_gamma']}, g2(eta=0.1)={j3_row['pure_dephasing_g2']['0.1']}")
+    print(f"T3 OK: max_diss_diff={arb_str(max_diss_diff, 6)}, J=3 Bamba-2011 repro U_ours={j3_row['U_opt_over_gamma']} (U_Bamba={j3_row['U_opt_Bamba_over_gamma']}), g2(eta=0.1)={j3_row['pure_dephasing_g2']['0.1']}")
 
 
 if __name__ == "__main__":

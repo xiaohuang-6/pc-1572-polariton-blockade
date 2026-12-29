@@ -11,7 +11,8 @@ import sys
 from pathlib import Path
 
 if not __debug__ or sys.flags.optimize != 0 or os.environ.get("PYTHONOPTIMIZE", ""):
-    raise RuntimeError("Optimization flags (-O / PYTHONOPTIMIZE) are refused.")
+    sys.stderr.write("ERROR: Optimization flags (-O / PYTHONOPTIMIZE) are refused.\n")
+    sys.exit(2)
 
 import flint
 import mpmath as mp

@@ -4,10 +4,15 @@
     "U_eff_biexciton": "U - g_b**2/(-2*Delta + Delta_b - I*gamma_b/2)",
     "g2_dissipative_resonant_U0": "(2*g_b**2/(gamma*gamma_b) + 1)**(-2)",
     "cooperativity_definition": "C_b = 2 * g_b^2 / (gamma * gamma_b)  (for <b|H|2> = g_b)",
+    "bamba_2011_citation": "Bamba, Imamoglu, Carusotto & Ciuti, Phys. Rev. A 83, 021802(R) (2011), arXiv:1007.1605 (Eqs. (7a)-(7b))",
+    "bamba_2011_convention": "U_Bamba = U_ours / 2 (H_int = U a^dag^2 a^2 vs (U/2) a^dag^2 a^2); DeltaE_Bamba = -Delta_ours",
+    "bamba_2011_eq7a_dE_opt": "sqrt(-3*j_pos**2 + sqrt(9*j_pos**4 + 8*j_pos**2) - 1)/2",
+    "bamba_2011_eq7b_U_opt": "sqrt(-3*j_pos**2 + sqrt(9*j_pos**4 + 8*j_pos**2) - 1)*(-3*j_pos**2 + sqrt(9*j_pos**4 + 8*j_pos**2) + 4)/(2*(4*j_pos**2 - 2))",
+    "bamba_2011_eq8_large_J": "DeltaE_opt ~ gamma/(2*sqrt(3)), U_Bamba_opt ~ 2*gamma^3/(3*sqrt(3)*J^2) (U_ours_opt ~ 4*gamma^3/(3*sqrt(3)*J^2))",
     "liew_savona_exact_U_complex": "-4*(-d_s - I/2)**3/(j_s**2 + 2*(-d_s - I/2)**2)",
-    "liew_savona_threshold": "J > gamma / sqrt(2) (exact: biquadratic 4 d^4 + (6 j^2 + 2) d^2 + (1 - 2 j^2)/4 = 0)",
+    "liew_savona_threshold": "J > gamma / sqrt(2) (reproduces Bamba et al. 2011, arXiv:1007.1605, Eqs. (7a)-(7b); biquadratic 4 d^4 + (6 j^2 + 2) d^2 + (1 - 2 j^2)/4 = 0)",
     "liew_savona_d_opt_repulsive": "-sqrt(-3*j_s**2 + sqrt(9*j_s**4 + 8*j_s**2) - 1)/2",
-    "liew_savona_large_J_Delta_opt": "+/- 1/(2*sqrt(3)) * gamma (negative for U > 0)"
+    "liew_savona_large_J_Delta_opt": "+/- 1/(2*sqrt(3)) * gamma (negative for U > 0; reproduces Bamba et al. Eq. (8a))"
   },
   "dissipative_lindblad_16x16_checks": [
     {
@@ -133,18 +138,24 @@
       "J_over_gamma": 0.8,
       "Delta_opt_over_gamma": "-0.1090388904916787",
       "U_opt_over_gamma": "1.965643268328999",
+      "DeltaE_opt_Bamba_over_gamma": "0.1090388904916787",
+      "U_opt_Bamba_over_gamma": "0.9828216341644993",
       "pure_dephasing_g2": null
     },
     {
       "J_over_gamma": 1.0,
       "Delta_opt_over_gamma": "-0.1754320563762938",
       "U_opt_over_gamma": "0.8987569549350655",
+      "DeltaE_opt_Bamba_over_gamma": "0.1754320563762938",
+      "U_opt_Bamba_over_gamma": "0.4493784774675328",
       "pure_dephasing_g2": null
     },
     {
       "J_over_gamma": 2.0,
       "Delta_opt_over_gamma": "-0.2581177838805375",
       "U_opt_over_gamma": "0.1941967274792646",
+      "DeltaE_opt_Bamba_over_gamma": "0.2581177838805375",
+      "U_opt_Bamba_over_gamma": "0.0970983637396323",
       "pure_dephasing_g2": {
         "0.0": "4.880389628704756e-10",
         "0.01": "0.3460372111877557",
@@ -158,6 +169,8 @@
       "J_over_gamma": 3.0,
       "Delta_opt_over_gamma": "-0.2747468817702084",
       "U_opt_over_gamma": "0.08568778914234143",
+      "DeltaE_opt_Bamba_over_gamma": "0.2747468817702084",
+      "U_opt_Bamba_over_gamma": "0.04284389457117071",
       "pure_dephasing_g2": {
         "0.0": "1.213628130999907e-9",
         "0.01": "0.568807549035372",
@@ -171,6 +184,8 @@
       "J_over_gamma": 5.0,
       "Delta_opt_over_gamma": "-0.28358755807014",
       "U_opt_over_gamma": "0.03079927336334214",
+      "DeltaE_opt_Bamba_over_gamma": "0.28358755807014",
+      "U_opt_Bamba_over_gamma": "0.01539963668167107",
       "pure_dephasing_g2": {
         "0.0": "3.853155571155496e-9",
         "0.01": "1.069364256376722",
@@ -184,6 +199,8 @@
       "J_over_gamma": 10.0,
       "Delta_opt_over_gamma": "-0.287394966199511",
       "U_opt_over_gamma": "0.007698117468104535",
+      "DeltaE_opt_Bamba_over_gamma": "0.287394966199511",
+      "U_opt_Bamba_over_gamma": "0.003849058734052268",
       "pure_dephasing_g2": null
     }
   ],

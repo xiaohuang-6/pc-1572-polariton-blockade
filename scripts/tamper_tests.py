@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""28 adversarial math/code, CLI-refusal, and manifest SHA-256 tamper tests for PC-1572."""
+"""32 adversarial math/code, CLI-refusal, and manifest SHA-256 tamper tests for PC-1572."""
 from __future__ import annotations
 
 import hashlib
@@ -13,7 +13,8 @@ import tempfile
 from pathlib import Path
 
 if not __debug__ or sys.flags.optimize != 0 or os.environ.get("PYTHONOPTIMIZE", ""):
-    raise RuntimeError("Optimization flags (-O / PYTHONOPTIMIZE) are refused.")
+    sys.stderr.write("ERROR: Optimization flags (-O / PYTHONOPTIMIZE) are refused.\n")
+    sys.exit(2)
 
 import flint
 import mpmath as mp
@@ -117,24 +118,37 @@ def main() -> None:
             return sha256_file(target) == data["files"][first_rel]
     results.append(expect_reject("MANIFEST_sha256_catches_1byte_tamper", tamper_manifest))
 
-    # 27: python3 -O refusal
+    # 27: python3 -O refusal (must exit 2)
     def test_dash_O() -> bool:
         r = subprocess.run([sys.executable, "-O", str(ROOT / "scripts" / "prove_theorem_1.py")], capture_output=True, text=True)
-        return r.returncode == 0
+        return r.returncode != 2
     results.append(expect_reject("CLI_refuses_python_dash_O", test_dash_O))
 
-    # 28: PYTHONOPTIMIZE=1 refusal
+    # 28: PYTHONOPTIMIZE=1 refusal (must exit 2)
     def test_pyopt() -> bool:
         env = dict(os.environ)
         env["PYTHONOPTIMIZE"] = "1"
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "prove_theorem_1.py")], capture_output=True, text=True, env=env)
-        return r.returncode == 0
+        return r.returncode != 2
     results.append(expect_reject("CLI_refuses_PYTHONOPTIMIZE_1", test_pyopt))
 
-    # Extra sanity: C++ crosscheck loaded & zero NaN across outputs
+    # 29-32: Revision 1 regression tests (T2 EID EP 4g=67.2 vs gamma_X=68.6; T3 Bamba 2011 Eqs. (7a)-(7b) factor-of-2 & sign)
+    j3_ls = [r for r in t3["liew_savona_table"] if r["J_over_gamma"] == 3.0][0]
+    results.append(expect_reject("T2_eid_ep_confuse_4g_diff_with_gammaX", lambda: abs(float(t2["eid_wang2026_ep_diff_meV"]) - 68.6) < 1e-3))
+    results.append(expect_reject("T2_eid_ep_drop_gamma_c_in_gammaX", lambda: abs(float(t2["eid_wang2026_ep_gamma_X_meV"]) - 67.2) < 1e-3))
+    results.append(expect_reject("T3_bamba_2011_drop_factor_2_in_U_opt", lambda: abs(float(j3_ls["U_opt_Bamba_over_gamma"]) - float(j3_ls["U_opt_over_gamma"])) < 1e-3))
+    results.append(expect_reject("T3_bamba_2011_flip_detuning_sign_eq7a", lambda: abs(float(j3_ls["DeltaE_opt_Bamba_over_gamma"]) - float(j3_ls["Delta_opt_over_gamma"])) < 1e-3))
+
+    # Extra sanity: C++ crosscheck loaded, zero NaN across outputs, and Rev 1 exact relations hold
     assert math.isfinite(cpp["t1_lindblad_9x9_vs_closed_max_err"])
     assert math.isfinite(cpp["t3_lindblad_16x16_vs_closed_max_err"])
+    assert abs(float(t2["eid_wang2026_ep_diff_meV"]) - 4.0 * float(t2["eid_wang2026_g_meV"])) < 1e-12
+    assert abs(float(t2["eid_wang2026_ep_gamma_X_meV"]) - (float(t2["eid_wang2026_ep_diff_meV"]) + float(t2["eid_wang2026_gamma_c_meV"]))) < 1e-12
+    assert abs(float(t2["eid_wang2026_scan"][-1]["LP_FWHM_meV"]) - 35.0) < 1e-9
+    assert abs(float(j3_ls["U_opt_over_gamma"]) - 2.0 * float(j3_ls["U_opt_Bamba_over_gamma"])) < 1e-14
+    assert abs(float(j3_ls["DeltaE_opt_Bamba_over_gamma"]) + float(j3_ls["Delta_opt_over_gamma"])) < 1e-14
     assert aud["summary"]["checked_by_calculation_count"] == 13
+    assert aud["summary"]["manual_reading_only_count"] == 17
     assert aud["summary"]["flagged_count"] > 0
 
     print(f"TAMPER_TESTS PASS: {len(results)}/{len(results)} rejected")
