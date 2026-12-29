@@ -1,0 +1,756 @@
+{
+  "theorem": "T5_hbt_statistics_scaling_and_tmd_feasibility_frontier",
+  "symbolic": {
+    "N_inf_required": "Z**2*(g0 + g0**2/M)/(1 - g0)**2",
+    "T_int_CW": "Z**2*(g0 + g0**2/M)/(Delta_t*eta_tot**2*gamma**2*n_bar**2*(1 - g0)**2)",
+    "T_int_jitter_limited_weak_Kerr": "Z**2*gamma**2*sigma/(U**2*c_pref**2*eta_tot**2*n_bar**2)",
+    "exponents": {
+      "gamma": 2,
+      "sigma_HBT": 1,
+      "U": -2,
+      "eta_tot": -2,
+      "n_bar": -2
+    }
+  },
+  "benchmark_assumptions": {
+    "eta_tot": 0.001,
+    "n_bar": 0.01,
+    "M_side_bins": 20,
+    "Z_target": 5.0,
+    "note": "Parametric scenarios explicitly separated from printed primary-source measurements; T_int rescales as 1 / (eta_tot^2 * n_bar^2)."
+  },
+  "benchmark_p_values": {
+    "delteil_2019_z2p5_onesided_p": "0.00620966532578",
+    "schnuriger_2026_z8p0_onesided_p": "6.22096057427e-16"
+  },
+  "stat_power_table": [
+    {
+      "g2_meas": 0.99,
+      "Z_target": 3.0,
+      "M_side_bins": 20,
+      "N_inf_required": "93510.45",
+      "N_inf_M_inf": "89100.0",
+      "binomial_z_check": "2.9860655"
+    },
+    {
+      "g2_meas": 0.99,
+      "Z_target": 5.0,
+      "M_side_bins": 20,
+      "N_inf_required": "259751.25",
+      "N_inf_M_inf": "247500.0",
+      "binomial_z_check": "4.9744343"
+    },
+    {
+      "g2_meas": 0.95,
+      "Z_target": 3.0,
+      "M_side_bins": 20,
+      "N_inf_required": "3582.45",
+      "N_inf_M_inf": "3420.0",
+      "binomial_z_check": "2.9293909"
+    },
+    {
+      "g2_meas": 0.95,
+      "Z_target": 5.0,
+      "M_side_bins": 20,
+      "N_inf_required": "9951.25",
+      "N_inf_M_inf": "9500.0",
+      "binomial_z_check": "4.8703327"
+    },
+    {
+      "g2_meas": 0.92,
+      "Z_target": 3.0,
+      "M_side_bins": 20,
+      "N_inf_required": "1353.2625",
+      "N_inf_M_inf": "1293.75",
+      "binomial_z_check": "2.8772193"
+    },
+    {
+      "g2_meas": 0.92,
+      "Z_target": 5.0,
+      "M_side_bins": 20,
+      "N_inf_required": "3759.0625",
+      "N_inf_M_inf": "3593.75",
+      "binomial_z_check": "4.8010324"
+    },
+    {
+      "g2_meas": 0.9,
+      "Z_target": 3.0,
+      "M_side_bins": 20,
+      "N_inf_required": "846.45",
+      "N_inf_M_inf": "810.0",
+      "binomial_z_check": "2.8394777"
+    },
+    {
+      "g2_meas": 0.9,
+      "Z_target": 5.0,
+      "M_side_bins": 20,
+      "N_inf_required": "2351.25",
+      "N_inf_M_inf": "2250.0",
+      "binomial_z_check": "4.7459443"
+    },
+    {
+      "g2_meas": 0.5,
+      "Z_target": 3.0,
+      "M_side_bins": 20,
+      "N_inf_required": "18.45",
+      "N_inf_M_inf": "18.0",
+      "binomial_z_check": "2.1737065"
+    },
+    {
+      "g2_meas": 0.5,
+      "Z_target": 5.0,
+      "M_side_bins": 20,
+      "N_inf_required": "51.25",
+      "N_inf_M_inf": "50.0",
+      "binomial_z_check": "3.4831728"
+    },
+    {
+      "g2_meas": 0.1,
+      "Z_target": 3.0,
+      "M_side_bins": 20,
+      "N_inf_required": "1.11666666667",
+      "N_inf_M_inf": "1.11111111111",
+      "binomial_z_check": "1.0488088"
+    },
+    {
+      "g2_meas": 0.1,
+      "Z_target": 5.0,
+      "M_side_bins": 20,
+      "N_inf_required": "3.10185185185",
+      "N_inf_M_inf": "3.08641975309",
+      "binomial_z_check": "1.7606817"
+    }
+  ],
+  "platform_atlas": [
+    {
+      "id": "GaAs-2026",
+      "name": "GaAs QW fiber cavity (Schnuriger 2026)",
+      "material": "GaAs QW (benchmark, non-TMD)",
+      "source": "arXiv:2603.23002",
+      "g_basis": "indicative |X|^2=0.5 x 40 ueV um^2",
+      "area_source": "printed (3.7 um^2)",
+      "U_ueV": "2.702702703",
+      "gamma_ueV": 16.7,
+      "U_over_gamma": "0.1618384852",
+      "tau_p_ps": "39.41388964",
+      "single_arm_rate_Hz": "253717.66",
+      "g2_true_min": "0.850728373948",
+      "g2_true_d0": "0.974476800573",
+      "scenarios": {
+        "sigma_30ps": {
+          "gamma_sigma": "0.76115299",
+          "g2_meas_d0": "0.976618148762",
+          "g2_meas_d_opt": "0.864832975831",
+          "T_int_5sigma_hours": "0.17757855"
+        },
+        "sigma_5ps": {
+          "gamma_sigma": "0.12685883",
+          "g2_meas_d0": "0.974569777185",
+          "g2_meas_d_opt": "0.851287011646",
+          "T_int_5sigma_hours": "0.86585899"
+        }
+      }
+    },
+    {
+      "id": "GaAs-2019",
+      "name": "GaAs QW fiber cavity (Delteil 2019)",
+      "material": "GaAs QW (benchmark, non-TMD)",
+      "source": "arXiv:1805.04020",
+      "g_basis": "printed U_pp*A = 13*3 ueV um^2",
+      "area_source": "printed (3.0 um^2)",
+      "U_ueV": "13.0",
+      "gamma_ueV": 60.0,
+      "U_over_gamma": "0.2166666667",
+      "tau_p_ps": "10.97019928",
+      "single_arm_rate_Hz": "911560.47",
+      "g2_true_min": "0.805537852146",
+      "g2_true_d0": "0.955160520032",
+      "scenarios": {
+        "sigma_30ps": {
+          "gamma_sigma": "2.7346814",
+          "g2_meas_d0": "0.972604889383",
+          "g2_meas_d_opt": "0.894996371734",
+          "T_int_5sigma_hours": "0.023624915"
+        },
+        "sigma_5ps": {
+          "gamma_sigma": "0.45578023",
+          "g2_meas_d0": "0.956816949206",
+          "g2_meas_d_opt": "0.813306988867",
+          "T_int_5sigma_hours": "0.040588782"
+        }
+      }
+    },
+    {
+      "id": "WS2-2s-PhC-2025",
+      "name": "WS2 2s Rydberg PhC Dev.1 (Shang 2025)",
+      "material": "Monolayer WS2",
+      "source": "10.1038/s41467-025-65305-x",
+      "g_basis": "printed g_{2s-2s}^{sat} = 49 +/- 12",
+      "area_source": "benchmark scenario (1.0 um^2)",
+      "U_ueV": "49.0",
+      "gamma_ueV": 6500.0,
+      "U_over_gamma": "0.007538461538",
+      "tau_p_ps": "0.101263378",
+      "single_arm_rate_Hz": "98752384.0",
+      "g2_true_min": "0.992489899113",
+      "g2_true_d0": "0.999943174827",
+      "scenarios": {
+        "sigma_30ps": {
+          "gamma_sigma": "296.25715",
+          "g2_meas_d0": "0.999999540899",
+          "g2_meas_d_opt": "0.999959471115",
+          "T_int_5sigma_hours": "15.172691"
+        },
+        "sigma_5ps": {
+          "gamma_sigma": "49.376192",
+          "g2_meas_d0": "0.999997250856",
+          "g2_meas_d_opt": "0.999756827737",
+          "T_int_5sigma_hours": "2.5282668"
+        }
+      }
+    },
+    {
+      "id": "WS2-2s-PhC-2025-PhCwidth",
+      "name": "WS2 2s Rydberg PhC Dev.1 (actual PhC loss)",
+      "material": "Monolayer WS2",
+      "source": "10.1038/s41467-025-65305-x",
+      "g_basis": "printed g_{2s-2s}^{sat} = 49 +/- 12",
+      "area_source": "benchmark scenario (1.0 um^2)",
+      "U_ueV": "49.0",
+      "gamma_ueV": 12750.0,
+      "U_over_gamma": "0.003843137255",
+      "tau_p_ps": "0.05162446721",
+      "single_arm_rate_Hz": "1.937066e+8",
+      "g2_true_min": "0.996164240502",
+      "g2_true_d0": "0.999985230514",
+      "scenarios": {
+        "sigma_30ps": {
+          "gamma_sigma": "581.1198",
+          "g2_meas_d0": "0.999999939165",
+          "g2_meas_d_opt": "0.999989456791",
+          "T_int_5sigma_hours": "58.272855"
+        },
+        "sigma_5ps": {
+          "gamma_sigma": "96.8533",
+          "g2_meas_d0": "0.999999635178",
+          "g2_meas_d_opt": "0.999936740774",
+          "T_int_5sigma_hours": "9.7116146"
+        }
+      }
+    },
+    {
+      "id": "WS2-1s-PhC-2025",
+      "name": "WS2 1s PhC Dev.1 (Shang 2025)",
+      "material": "Monolayer WS2",
+      "source": "10.1038/s41467-025-65305-x",
+      "g_basis": "printed g_{1s-1s}^{sat} = 4.9 +/- 0.8",
+      "area_source": "benchmark scenario (1.0 um^2)",
+      "U_ueV": "4.9",
+      "gamma_ueV": 7900.0,
+      "U_over_gamma": "0.0006202531646",
+      "tau_p_ps": "0.08331796923",
+      "single_arm_rate_Hz": "1.2002213e+8",
+      "g2_true_min": "0.999379939163",
+      "g2_true_d0": "0.999999615286",
+      "scenarios": {
+        "sigma_30ps": {
+          "gamma_sigma": "360.06639",
+          "g2_meas_d0": "0.999999997443",
+          "g2_meas_d_opt": "0.999997251542",
+          "T_int_5sigma_hours": "2233.5898"
+        },
+        "sigma_5ps": {
+          "gamma_sigma": "60.011064",
+          "g2_meas_d0": "0.999999984676",
+          "g2_meas_d_opt": "0.999983509269",
+          "T_int_5sigma_hours": "372.26039"
+        }
+      }
+    },
+    {
+      "id": "MoSe2-trion-2020",
+      "name": "MoSe2 trion-polariton (Emmanuele 2020)",
+      "material": "Monolayer MoSe2",
+      "source": "arXiv:1910.14636",
+      "g_basis": "printed beta_eff = 37 +/- 3",
+      "area_source": "benchmark scenario (1.0 um^2)",
+      "U_ueV": "37.0",
+      "gamma_ueV": 4000.0,
+      "U_over_gamma": "0.00925",
+      "tau_p_ps": "0.1645529892",
+      "single_arm_rate_Hz": "60770698.0",
+      "g2_true_min": "0.990792682319",
+      "g2_true_d0": "0.99991444482",
+      "scenarios": {
+        "sigma_30ps": {
+          "gamma_sigma": "182.31209",
+          "g2_meas_d0": "0.999998876878",
+          "g2_meas_d_opt": "0.999919222437",
+          "T_int_5sigma_hours": "10.085533"
+        },
+        "sigma_5ps": {
+          "gamma_sigma": "30.385349",
+          "g2_meas_d0": "0.999993296268",
+          "g2_meas_d_opt": "0.999515345097",
+          "T_int_5sigma_hours": "1.6802836"
+        }
+      }
+    },
+    {
+      "id": "MoSe2-polaron-2020",
+      "name": "MoSe2 polaron-polariton (Tan 2020)",
+      "material": "Monolayer MoSe2",
+      "source": "arXiv:1903.05640",
+      "g_basis": "printed g_pp = 0.5",
+      "area_source": "benchmark scenario (1.0 um^2)",
+      "U_ueV": "0.5",
+      "gamma_ueV": 1000.0,
+      "U_over_gamma": "0.0005",
+      "tau_p_ps": "0.658211957",
+      "single_arm_rate_Hz": "15192674.0",
+      "g2_true_min": "0.999500124984",
+      "g2_true_d0": "0.99999975",
+      "scenarios": {
+        "sigma_30ps": {
+          "gamma_sigma": "45.578023",
+          "g2_meas_d0": "0.999999986902",
+          "g2_meas_d_opt": "0.999982496335",
+          "T_int_5sigma_hours": "3436.9335"
+        },
+        "sigma_5ps": {
+          "gamma_sigma": "7.5963372",
+          "g2_meas_d0": "0.99999992692",
+          "g2_meas_d_opt": "0.999895342701",
+          "T_int_5sigma_hours": "576.76868"
+        }
+      }
+    },
+    {
+      "id": "MoSe2-PhC-2026-hyp",
+      "name": "MoSe2 SiN PhC nanocavity (Wang 2026 + g=49 scenario)",
+      "material": "Monolayer MoSe2",
+      "source": "arXiv:2411.16635 + Shang 2025",
+      "g_basis": "combined benchmark scenario (49 ueV um^2 in 0.15 um^2)",
+      "area_source": "nanocavity scale ~(lambda/n)^2",
+      "U_ueV": "326.6666667",
+      "gamma_ueV": 1800.0,
+      "U_over_gamma": "0.1814814815",
+      "tau_p_ps": "0.3656733094",
+      "single_arm_rate_Hz": "27346814.0",
+      "g2_true_min": "0.834240665708",
+      "g2_true_d0": "0.968114633272",
+      "scenarios": {
+        "sigma_30ps": {
+          "gamma_sigma": "82.040442",
+          "g2_meas_d0": "0.999070386124",
+          "g2_meas_d_opt": "0.996630212645",
+          "T_int_5sigma_hours": "0.028520126"
+        },
+        "sigma_5ps": {
+          "gamma_sigma": "13.673407",
+          "g2_meas_d0": "0.994558345601",
+          "g2_meas_d_opt": "0.979806711265",
+          "T_int_5sigma_hours": "0.004681142"
+        }
+      }
+    },
+    {
+      "id": "TMD-target-highQ",
+      "name": "Target TMD design (g=49, A=0.15 um^2, Gamma=100 ueV)",
+      "material": "Target monolayer TMD",
+      "source": "Design frontier",
+      "g_basis": "Shang 2025 2s scale",
+      "area_source": "nanocavity target",
+      "U_ueV": "326.6666667",
+      "gamma_ueV": 100.0,
+      "U_over_gamma": "3.266666667",
+      "tau_p_ps": "6.58211957",
+      "single_arm_rate_Hz": "1519267.4",
+      "g2_true_min": "0.0794174338761",
+      "g2_true_d0": "0.0856816450876",
+      "scenarios": {
+        "sigma_30ps": {
+          "gamma_sigma": "4.5578023",
+          "g2_meas_d0": "0.596891203865",
+          "g2_meas_d_opt": "0.604053246912",
+          "T_int_5sigma_hours": "0.00037937621"
+        },
+        "sigma_5ps": {
+          "gamma_sigma": "0.75963372",
+          "g2_meas_d0": "0.162160332817",
+          "g2_meas_d_opt": "0.157343689861",
+          "T_int_5sigma_hours": "0.00013438498"
+        }
+      }
+    }
+  ],
+  "breakeven_frontier": [
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 0.05,
+      "Gamma_LP_ueV": 100,
+      "required_A_eff_um2": "9.800000000"
+    },
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 0.05,
+      "Gamma_LP_ueV": 250,
+      "required_A_eff_um2": "3.920000000"
+    },
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 0.05,
+      "Gamma_LP_ueV": 500,
+      "required_A_eff_um2": "1.960000000"
+    },
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 0.05,
+      "Gamma_LP_ueV": 1000,
+      "required_A_eff_um2": "0.9800000000"
+    },
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 0.05,
+      "Gamma_LP_ueV": 1800,
+      "required_A_eff_um2": "0.5444444444"
+    },
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 0.1,
+      "Gamma_LP_ueV": 100,
+      "required_A_eff_um2": "4.900000000"
+    },
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 0.1,
+      "Gamma_LP_ueV": 250,
+      "required_A_eff_um2": "1.960000000"
+    },
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 0.1,
+      "Gamma_LP_ueV": 500,
+      "required_A_eff_um2": "0.9800000000"
+    },
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 0.1,
+      "Gamma_LP_ueV": 1000,
+      "required_A_eff_um2": "0.4900000000"
+    },
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 0.1,
+      "Gamma_LP_ueV": 1800,
+      "required_A_eff_um2": "0.2722222222"
+    },
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 0.5,
+      "Gamma_LP_ueV": 100,
+      "required_A_eff_um2": "0.9800000000"
+    },
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 0.5,
+      "Gamma_LP_ueV": 250,
+      "required_A_eff_um2": "0.3920000000"
+    },
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 0.5,
+      "Gamma_LP_ueV": 500,
+      "required_A_eff_um2": "0.1960000000"
+    },
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 0.5,
+      "Gamma_LP_ueV": 1000,
+      "required_A_eff_um2": "0.09800000000"
+    },
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 0.5,
+      "Gamma_LP_ueV": 1800,
+      "required_A_eff_um2": "0.05444444444"
+    },
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 1.0,
+      "Gamma_LP_ueV": 100,
+      "required_A_eff_um2": "0.4900000000"
+    },
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 1.0,
+      "Gamma_LP_ueV": 250,
+      "required_A_eff_um2": "0.1960000000"
+    },
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 1.0,
+      "Gamma_LP_ueV": 500,
+      "required_A_eff_um2": "0.09800000000"
+    },
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 1.0,
+      "Gamma_LP_ueV": 1000,
+      "required_A_eff_um2": "0.04900000000"
+    },
+    {
+      "g_model": "WS2_2s_49",
+      "target_U_over_gamma": 1.0,
+      "Gamma_LP_ueV": 1800,
+      "required_A_eff_um2": "0.02722222222"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 0.05,
+      "Gamma_LP_ueV": 100,
+      "required_A_eff_um2": "7.400000000"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 0.05,
+      "Gamma_LP_ueV": 250,
+      "required_A_eff_um2": "2.960000000"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 0.05,
+      "Gamma_LP_ueV": 500,
+      "required_A_eff_um2": "1.480000000"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 0.05,
+      "Gamma_LP_ueV": 1000,
+      "required_A_eff_um2": "0.7400000000"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 0.05,
+      "Gamma_LP_ueV": 1800,
+      "required_A_eff_um2": "0.4111111111"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 0.1,
+      "Gamma_LP_ueV": 100,
+      "required_A_eff_um2": "3.700000000"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 0.1,
+      "Gamma_LP_ueV": 250,
+      "required_A_eff_um2": "1.480000000"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 0.1,
+      "Gamma_LP_ueV": 500,
+      "required_A_eff_um2": "0.7400000000"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 0.1,
+      "Gamma_LP_ueV": 1000,
+      "required_A_eff_um2": "0.3700000000"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 0.1,
+      "Gamma_LP_ueV": 1800,
+      "required_A_eff_um2": "0.2055555556"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 0.5,
+      "Gamma_LP_ueV": 100,
+      "required_A_eff_um2": "0.7400000000"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 0.5,
+      "Gamma_LP_ueV": 250,
+      "required_A_eff_um2": "0.2960000000"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 0.5,
+      "Gamma_LP_ueV": 500,
+      "required_A_eff_um2": "0.1480000000"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 0.5,
+      "Gamma_LP_ueV": 1000,
+      "required_A_eff_um2": "0.07400000000"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 0.5,
+      "Gamma_LP_ueV": 1800,
+      "required_A_eff_um2": "0.04111111111"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 1.0,
+      "Gamma_LP_ueV": 100,
+      "required_A_eff_um2": "0.3700000000"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 1.0,
+      "Gamma_LP_ueV": 250,
+      "required_A_eff_um2": "0.1480000000"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 1.0,
+      "Gamma_LP_ueV": 500,
+      "required_A_eff_um2": "0.07400000000"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 1.0,
+      "Gamma_LP_ueV": 1000,
+      "required_A_eff_um2": "0.03700000000"
+    },
+    {
+      "g_model": "MoSe2_trion_37",
+      "target_U_over_gamma": 1.0,
+      "Gamma_LP_ueV": 1800,
+      "required_A_eff_um2": "0.02055555556"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 0.05,
+      "Gamma_LP_ueV": 100,
+      "required_A_eff_um2": "0.1000000000"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 0.05,
+      "Gamma_LP_ueV": 250,
+      "required_A_eff_um2": "0.04000000000"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 0.05,
+      "Gamma_LP_ueV": 500,
+      "required_A_eff_um2": "0.02000000000"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 0.05,
+      "Gamma_LP_ueV": 1000,
+      "required_A_eff_um2": "0.01000000000"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 0.05,
+      "Gamma_LP_ueV": 1800,
+      "required_A_eff_um2": "0.005555555556"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 0.1,
+      "Gamma_LP_ueV": 100,
+      "required_A_eff_um2": "0.05000000000"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 0.1,
+      "Gamma_LP_ueV": 250,
+      "required_A_eff_um2": "0.02000000000"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 0.1,
+      "Gamma_LP_ueV": 500,
+      "required_A_eff_um2": "0.01000000000"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 0.1,
+      "Gamma_LP_ueV": 1000,
+      "required_A_eff_um2": "0.005000000000"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 0.1,
+      "Gamma_LP_ueV": 1800,
+      "required_A_eff_um2": "0.002777777778"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 0.5,
+      "Gamma_LP_ueV": 100,
+      "required_A_eff_um2": "0.01000000000"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 0.5,
+      "Gamma_LP_ueV": 250,
+      "required_A_eff_um2": "0.004000000000"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 0.5,
+      "Gamma_LP_ueV": 500,
+      "required_A_eff_um2": "0.002000000000"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 0.5,
+      "Gamma_LP_ueV": 1000,
+      "required_A_eff_um2": "0.001000000000"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 0.5,
+      "Gamma_LP_ueV": 1800,
+      "required_A_eff_um2": "0.0005555555556"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 1.0,
+      "Gamma_LP_ueV": 100,
+      "required_A_eff_um2": "0.005000000000"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 1.0,
+      "Gamma_LP_ueV": 250,
+      "required_A_eff_um2": "0.002000000000"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 1.0,
+      "Gamma_LP_ueV": 500,
+      "required_A_eff_um2": "0.001000000000"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 1.0,
+      "Gamma_LP_ueV": 1000,
+      "required_A_eff_um2": "0.0005000000000"
+    },
+    {
+      "g_model": "MoSe2_polaron_0.5",
+      "target_U_over_gamma": 1.0,
+      "Gamma_LP_ueV": 1800,
+      "required_A_eff_um2": "0.0002777777778"
+    }
+  ],
+  "cpp_mc_reference": {
+    "g0": 0.9,
+    "N_inf": 2500,
+    "M_side_bins": 20,
+    "expected_z": "5.1557352074145",
+    "expected_var": "0.0003762"
+  }
+}

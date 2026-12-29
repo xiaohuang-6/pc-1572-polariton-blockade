@@ -1,0 +1,118 @@
+{
+  "total": 28,
+  "rejected": 28,
+  "tests": [
+    {
+      "test": "T1_corrupt_radiative_sign_plus_u_half",
+      "rejected": true
+    },
+    {
+      "test": "T1_wrong_d_opt_sign",
+      "rejected": true
+    },
+    {
+      "test": "T1_wrong_dephasing_coeff_rho20",
+      "rejected": true
+    },
+    {
+      "test": "T1_break_reciprocal_symmetry",
+      "rejected": true
+    },
+    {
+      "test": "T1_wrong_u_req_formula_drop_sqrt",
+      "rejected": true
+    },
+    {
+      "test": "T2_drop_factor_2_in_U_sat",
+      "rejected": true
+    },
+    {
+      "test": "T2_wrong_x_opt_r1_equal_half",
+      "rejected": true
+    },
+    {
+      "test": "T2_wrong_x_opt_r_inf_limit",
+      "rejected": true
+    },
+    {
+      "test": "T2_wrong_EP_factor_2g_instead_4g",
+      "rejected": true
+    },
+    {
+      "test": "T2_flip_LP_EID_shift_sign",
+      "rejected": true
+    },
+    {
+      "test": "T3_wrong_cooperativity_factor_4_instead_2",
+      "rejected": true
+    },
+    {
+      "test": "T3_mistake_kerr_for_detuning_plateau",
+      "rejected": true
+    },
+    {
+      "test": "T3_neglect_dephasing_fragility_LS",
+      "rejected": true
+    },
+    {
+      "test": "T3_corrupt_LS_asymptotic_detuning",
+      "rejected": true
+    },
+    {
+      "test": "T3_wrong_U_eff_imaginary_sign",
+      "rejected": true
+    },
+    {
+      "test": "T4_wrong_resonant_single_exp",
+      "rejected": true
+    },
+    {
+      "test": "T4_wrong_cr_imag_sign",
+      "rejected": true
+    },
+    {
+      "test": "T4_wrong_asym_prefactor_1_instead_3",
+      "rejected": true
+    },
+    {
+      "test": "T4_ignore_TMD_jitter_penalty",
+      "rejected": true
+    },
+    {
+      "test": "T4_swap_hbar_with_h",
+      "rejected": true
+    },
+    {
+      "test": "T5_wrong_gamma_exponent_1_instead_2",
+      "rejected": true
+    },
+    {
+      "test": "T5_wrong_U_exponent_minus1_instead_minus2",
+      "rejected": true
+    },
+    {
+      "test": "T5_wrong_delteil_p_value",
+      "rejected": true
+    },
+    {
+      "test": "T5_corrupt_N_inf_drop_M_term",
+      "rejected": true
+    },
+    {
+      "test": "AUDIT_dynamic_flag_catches_bad_ratio",
+      "rejected": true
+    },
+    {
+      "test": "MANIFEST_sha256_catches_1byte_tamper",
+      "rejected": true
+    },
+    {
+      "test": "CLI_refuses_python_dash_O",
+      "rejected": true
+    },
+    {
+      "test": "CLI_refuses_PYTHONOPTIMIZE_1",
+      "rejected": true
+    }
+  ]
+}

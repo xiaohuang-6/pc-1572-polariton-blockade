@@ -1,0 +1,207 @@
+{
+  "schema": "pc-1572-audit-inputs/1",
+  "problem_id": "PC-1572",
+  "problem_full_id": "PC-001572",
+  "catalogue_last_checked": "2026-11-30",
+  "checked_by_calculation": [
+    {
+      "id": "AUD-01",
+      "source": "Shang et al., Nature Communications 16, 10352 (2025), doi:10.1038/s41467-025-65305-x, PMC12644810 (card source 2)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12644810/",
+      "claim": "2s-to-1s polariton saturation nonlinearity enhancement averaged over devices 1 and 2 equals 8.0 +/- 2.3",
+      "kind": "ratio_mean_propagation",
+      "inputs": {
+        "g2s_dev1": 49.0, "dg2s_dev1": 12.0,
+        "g1s_dev1": 4.9, "dg1s_dev1": 0.8,
+        "g2s_dev2": 48.2, "dg2s_dev2": 6.7,
+        "g1s_dev2": 8.2, "dg1s_dev2": 0.9,
+        "reported_ratio": 8.0, "reported_err": 2.3
+      },
+      "rel_tol": 0.10
+    },
+    {
+      "id": "AUD-02",
+      "source": "Shang et al., Nature Communications 16, 10352 (2025), PMC12644810 (card source 2)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12644810/",
+      "claim": "1s-2s cross-interaction constant equals 14.4 +/- 6.8 ueV um^2 across three determinations",
+      "kind": "weighted_unweighted_mean",
+      "inputs": {
+        "values": [13.0, 17.1, 12.9],
+        "errors": [6.0, 8.0, 6.0],
+        "reported": 14.4,
+        "reported_err": 6.8
+      },
+      "rel_tol": 0.05
+    },
+    {
+      "id": "AUD-03",
+      "source": "Shang et al., Nature Communications 16, 10352 (2025), PMC12644810 (card source 2)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12644810/",
+      "claim": "Room-temperature 1s and 4 K 2s strong-coupling threshold Omega_Ref > (gamma_exc + gamma_cav)/2",
+      "kind": "strong_coupling_margin",
+      "inputs": {
+        "cases": [
+          {"label": "RT_1s", "omega_ref_meV": 25.0, "d_omega_meV": 2.0, "gamma_exc_meV": 22.8, "gamma_cav_meV": 19.0, "reported_avg_meV": 20.9},
+          {"label": "4K_2s", "omega_ref_meV": 16.7, "d_omega_meV": 1.5, "gamma_exc_meV": 6.5, "gamma_cav_meV": 19.0, "reported_avg_meV": 12.75}
+        ]
+      },
+      "rel_tol": 0.02
+    },
+    {
+      "id": "AUD-04",
+      "source": "Wang, Kim, Zhen & He, Phys. Rev. Lett. 136, 146901 (2026), doi:10.1103/gc15-qsvf; arXiv:2411.16635v1 (card source 3)",
+      "url": "https://arxiv.org/abs/2411.16635",
+      "claim": "4 fJ switching pulse energy at MoSe2 LP resonance corresponds to N ~ 10^4 photons",
+      "kind": "pulse_photon_count",
+      "inputs": {
+        "energy_fJ": 4.0,
+        "photon_energy_eV": 1.629,
+        "reported_photons": 10000.0
+      },
+      "rel_tol": 0.25
+    },
+    {
+      "id": "AUD-05",
+      "source": "Wang, Kim, Zhen & He, Phys. Rev. Lett. 136, 146901 (2026); arXiv:2411.16635v1 (card source 3)",
+      "url": "https://arxiv.org/abs/2411.16635",
+      "claim": "LP recovery time ~ 1 ps consistent with measured LP linewidth 1.8 meV",
+      "kind": "lifetime_vs_linewidth",
+      "inputs": {
+        "gamma_meV": 1.8,
+        "reported_ps": 1.0
+      },
+      "rel_tol": 0.25
+    },
+    {
+      "id": "AUD-06",
+      "source": "Wang, Kim, Zhen & He, arXiv:2411.16635v1 (card source 3)",
+      "url": "https://arxiv.org/abs/2411.16635",
+      "claim": "UP=1.666 eV, LP=1.631 eV splitting (35 meV) and coupling g=16.8 meV imply small cavity-exciton detuning",
+      "kind": "rabi_detuning_check",
+      "inputs": {
+        "E_UP_eV": 1.666,
+        "E_LP_eV": 1.631,
+        "g_meV": 16.8,
+        "reported_splitting_meV": 35.0
+      },
+      "rel_tol": 0.05
+    },
+    {
+      "id": "AUD-07",
+      "source": "Gu et al., Nature Communications 12, 2269 (2021), arXiv:1912.12544v1",
+      "url": "https://arxiv.org/abs/1912.12544",
+      "claim": "WSe2 2S/1S blockade radius ratio 4.3 +/- 1.1 corresponds to ~16-fold enhancement of polariton interaction strength",
+      "kind": "blockade_radius_squared",
+      "inputs": {
+        "R_2s_nm": 25.1, "dR_2s_nm": 4.0,
+        "R_1s_nm": 5.8, "dR_1s_nm": 1.1,
+        "reported_radius_ratio": 4.3, "reported_radius_ratio_err": 1.1,
+        "reported_interaction_factor": 16.0
+      },
+      "rel_tol": 0.10
+    },
+    {
+      "id": "AUD-08",
+      "source": "Peterson et al., arXiv:2605.29067v1 (27 May 2026)",
+      "url": "https://arxiv.org/abs/2605.29067",
+      "claim": "Doped MoSe2 Fermi-polaron optical blockade radius 14.2 +/- 2.1 nm is >10x neutral exciton 1.2 +/- 0.1 nm (22.0 +/- 2.9 nm at E_F=9 meV); pump-probe, not cavity g^(2)(0)",
+      "kind": "fermi_polaron_ratio",
+      "inputs": {
+        "R_pol_nm": 14.2, "dR_pol_nm": 2.1,
+        "R_pol_9meV_nm": 22.0, "dR_pol_9meV_nm": 2.9,
+        "R_x_nm": 1.2, "dR_x_nm": 0.1,
+        "reported_min_ratio": 10.0,
+        "is_cavity_g2_measurement": false
+      },
+      "rel_tol": 0.0
+    },
+    {
+      "id": "AUD-09",
+      "source": "Delteil et al., Nature Materials 18, 219-222 (2019), arXiv:1805.04020v2",
+      "url": "https://arxiv.org/abs/1805.04020",
+      "claim": "GaAs fiber-cavity benchmark gtilde^(2)[0] = 0.95 +/- 0.02 and U_pp = 13 +/- 6 ueV in A = 3 um^2 giving U = 40 ueV um^2",
+      "kind": "g2_significance_and_area",
+      "inputs": {
+        "g2": 0.95, "dg2": 0.02,
+        "U_pp_ueV": 13.0, "dU_pp_ueV": 6.0,
+        "area_um2": 3.0,
+        "reported_U_ueV_um2": 40.0,
+        "z_threshold": 3.0
+      },
+      "rel_tol": 0.10
+    },
+    {
+      "id": "AUD-10",
+      "source": "Schnueriger, Kroner, Togan, Knuppel, Delteil, Falt, Wegscheider & Imamoglu, arXiv:2603.23002v1 (24 Mar 2026)",
+      "url": "https://arxiv.org/abs/2603.23002",
+      "claim": "New GaAs fiber-cavity benchmark g^(2)(0) = 0.92(1) exceeds Delteil 2019 g^(2)(0) = 0.95(2) via dissipative biexciton blockade",
+      "kind": "g2_benchmark_comparison",
+      "inputs": {
+        "g2_new": 0.92, "dg2_new": 0.01,
+        "g2_old": 0.95, "dg2_old": 0.02,
+        "area_um2": 3.7,
+        "gamma_p_ueV": 16.7,
+        "dip_width_ps": 51.0,
+        "published_date": "2026-03-24",
+        "material": "GaAs QW"
+      },
+      "rel_tol": 0.0
+    },
+    {
+      "id": "AUD-11",
+      "source": "Emmanuele et al., Nature Communications 11, 3589 (2020), arXiv:1910.14636v1",
+      "url": "https://arxiv.org/abs/1910.14636",
+      "claim": "MoSe2 trion-polariton bare cavity FWHM ~0.4 meV (400 ueV) corresponds to photon lifetime ~4 ps",
+      "kind": "lifetime_vs_linewidth",
+      "inputs": {
+        "gamma_meV": 0.4,
+        "reported_ps": 4.0
+      },
+      "rel_tol": 0.25
+    },
+    {
+      "id": "AUD-12",
+      "source": "Tan et al., Phys. Rev. X 10, 021011 (2020), arXiv:1903.05640v1",
+      "url": "https://arxiv.org/abs/1903.05640",
+      "claim": "MoSe2 polaron-LP interaction 0.5 ueV um^2 is enhanced 50x relative to neutral exciton-LP 0.01 ueV um^2 (bare g_XX = 0.08 ueV um^2)",
+      "kind": "simple_ratio",
+      "inputs": {
+        "num": 0.5,
+        "den": 0.01,
+        "reported_ratio": 50.0,
+        "note": "Bare g_XX = 0.08 ueV um^2 is distinct from exciton-LP g_exc = 0.01 ueV um^2"
+      },
+      "rel_tol": 0.05
+    },
+    {
+      "id": "AUD-13",
+      "source": "Munoz-Matutano et al., Nature Materials 18, 213-218 (2019), arXiv:1712.05551v1",
+      "url": "https://arxiv.org/abs/1712.05551",
+      "claim": "GaAs fiber-cavity single-slice correlation g^(2)(0) = 0.97 +/- 0.04",
+      "kind": "g2_significance_only",
+      "inputs": {
+        "g2": 0.97, "dg2": 0.04,
+        "z_threshold": 3.0
+      },
+      "rel_tol": 0.0
+    }
+  ],
+  "manual_reading_only": [
+    {"id": "MAN-01", "source": "Kala et al. (A. Majumdar), arXiv:2411.06630v1 (10 Nov 2024; ACS Nano 2024) [card source 1]", "url": "https://arxiv.org/abs/2411.06630", "note": "Review explicitly states epitaxial quantum wells are the only materials thus far used for polariton blockade (citing Delteil 2019 g^(2)(0)=0.95) and highlights TMD Rydberg excitons as an open route."},
+    {"id": "MAN-02", "source": "Shang et al., Nature Communications 16, 10352 (2025), doi:10.1038/s41467-025-65305-x, PMC12644810 [card source 2]", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12644810/", "note": "On-chip SiN 1D PhC dressed WS2 2s Rydberg polaritons survive up to 80 K; Discussion explicitly notes absolute nonlinearity and PhC polariton lifetime still need improvement for quantum operations. No g^(2)(0) reported."},
+    {"id": "MAN-03", "source": "Wang, Kim, Zhen & He, PRL 136, 146901 (2026), doi:10.1103/gc15-qsvf; arXiv:2411.16635v1 [card source 3]", "url": "https://doi.org/10.1103/gc15-qsvf", "note": "CC BY 4.0. Gate-tunable MoSe2/hBN/WS2 stack on SiN nanobeam PhC (V ~ 1.3 (lambda/n)^3, n = 2.15, gamma_c ~ 1.4 meV, gamma_LP = 1.8 meV, gamma_UP = 2.3 meV). Reports ~4 fJ all-optical switching driven by EID/PSF; no g^(2)(0) reported; anticipates reducing threshold toward quantum nonlinearity."},
+    {"id": "MAN-04", "source": "Wang, He, Kim & Zhen, arXiv:2311.03750v1 (7 Nov 2023)", "url": "https://arxiv.org/abs/2311.03750", "note": "Earlier companion preprint demonstrating electrical gate control from weak to strong coupling in MoSe2/SiN PhC nanocavity."},
+    {"id": "MAN-05", "source": "Verger, Ciuti & Carusotto, Phys. Rev. B 73, 193306 (2006), arXiv:cond-mat/0511336", "url": "https://arxiv.org/abs/cond-mat/0511336", "note": "Foundational formulation of single-mode polariton quantum blockade and weak-drive g^(2)(0) in confined photonic dots."},
+    {"id": "MAN-06", "source": "Liew & Savona, Phys. Rev. Lett. 104, 183601 (2010), arXiv:1002.4341v2", "url": "https://arxiv.org/abs/1002.4341", "note": "Introduced unconventional photon/polariton blockade in two coupled quantum modes via destructive two-photon interference."},
+    {"id": "MAN-07", "source": "Kyriienko, Krizhanovskii & Shelykh, Phys. Rev. Lett. 125, 197402 (2020), arXiv:1910.11294v2", "url": "https://arxiv.org/abs/1910.11294", "note": "Quantum theory of trion-polariton conventional and unconventional blockade in 2D TMD monolayers via finite saturation parameter N_s."},
+    {"id": "MAN-08", "source": "Emmanuele et al., Nature Communications 11, 3589 (2020), arXiv:1910.14636v1", "url": "https://arxiv.org/abs/1910.14636", "note": "Experimental MoSe2 trion-polaritons with beta_eff = 37 +/- 3 ueV um^2 and Rabi splitting hbar*Omega_T ~ 5.8 meV; polaron/trion linewidth gamma_pol ~ 3-5 meV."},
+    {"id": "MAN-09", "source": "Tan et al., Phys. Rev. X 10, 021011 (2020), arXiv:1903.05640v1", "url": "https://arxiv.org/abs/1903.05640", "note": "Interacting polaron-polaritons in doped monolayer MoSe2; 50x enhancement over neutral exciton-LP via dynamical Fermi-sea screening."},
+    {"id": "MAN-10", "source": "Gu et al., Nature Communications 12, 2269 (2021), arXiv:1912.12544v1", "url": "https://arxiv.org/abs/1912.12544", "note": "WSe2 2S Rydberg exciton-polaritons with Rabi splitting Omega_0 ~ 7.7 meV and R_bl^(2S) = 25.1 +/- 4.0 nm vs R_bl^(1S) = 5.8 +/- 1.1 nm."},
+    {"id": "MAN-11", "source": "Louca et al., arXiv:2204.00485v1 (1 Apr 2022)", "url": "https://arxiv.org/abs/2204.00485", "note": "MoS2 homobilayer dipolar exciton-polaritons exploiting interlayer dipole-dipole repulsion for enhanced nonlinearity (beyond monolayer scope)."},
+    {"id": "MAN-12", "source": "Konig, Fitzgerald, Erkensten & Malic, arXiv:2603.28409v1 (30 Mar 2026)", "url": "https://arxiv.org/abs/2603.28409", "note": "Microscopic theory separating fermionic exchange, exciton saturation, and interlayer dipole-dipole contributions in monolayer and homobilayer MoS2 polaritons; confirms asymmetric LP/UP shifts."},
+    {"id": "MAN-13", "source": "Schnuriger et al., arXiv:2603.23002v1 (24 Mar 2026)", "url": "https://arxiv.org/abs/2603.23002", "note": "GaAs QW (not TMD) tunable fiber cavity, 2*Omega = 3.003(6) meV, A = 3.7 um^2, gamma_inhom = 600(10) ueV, gamma_nonrad = 8.6(5) ueV, gamma_p = 16.7 ueV (|c_x|^2=0.72); introduces dissipative biexciton blockade yielding detuning-independent antibunching."},
+    {"id": "MAN-14", "source": "Peterson et al., arXiv:2605.29067v1 (27 May 2026)", "url": "https://arxiv.org/abs/2605.29067", "note": "Bare doped monolayer MoSe2 (no optical cavity) femtosecond pump-probe transient absorption microscopy showing long-range Fermi-polaron blockade; no outgoing cavity g^(2)(0) measured."},
+    {"id": "MAN-15", "source": "Delteil et al., Nature Materials 18, 219-222 (2019), arXiv:1805.04020v2", "url": "https://arxiv.org/abs/1805.04020", "note": "InGaAs QW fiber cavity (E_R = 3.5 meV, w_0 = 1.0 um, A = 3 um^2, kappa = 28 ueV, gamma_x = 40 ueV, h*Delta_nu_x = 0.5 meV); optimal red detuning Delta = -0.75 Gamma; 0.5-8.5 h integration per point across 63 points."},
+    {"id": "MAN-16", "source": "OpenRSI Physics Commons PC-001572 problem page", "url": "https://openrsi.foundation/openrsi-physics/commons/p/PC-001572/", "note": "Authoritative problem statement, status open (checked 2026-11-30), Verification V6, has_checker: false, Answered by: Needs experiment."}
+  ]
+}

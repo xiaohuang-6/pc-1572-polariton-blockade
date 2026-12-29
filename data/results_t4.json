@@ -1,0 +1,584 @@
+{
+  "theorem": "T4_two_time_g2_and_detector_jitter_bottleneck",
+  "constants": {
+    "hbar_meV_ps": "0.65821195695090656981"
+  },
+  "symbolic": {
+    "c_r_exact": "(d + I/2)/(d - u/2 + I/2)",
+    "g2_tau_general": "|1 + (c_r - 1) * exp((i*d - 1/2)*|t|)|^2",
+    "g2_tau_resonant_d0": "-u**2*(-exp(-t_pos) + 2*exp(-t_pos/2))/(u**2 + 1) + 1",
+    "g2_meas_erfcx": "1 + 2 Re(A * erfcx(lambda*sigma/sqrt(2))) + |A|^2 * erfcx(sigma/sqrt(2))",
+    "d0_large_sigma_asymptotic_ratio": "3 * sqrt(2/pi) / (gamma * sigma) = 2.3936536824086 / (gamma * sigma)",
+    "sign_reversal_observed_at_d_opt": false
+  },
+  "qrt_ode_checks": [
+    {
+      "d": 0.0,
+      "u": 1.0,
+      "tau_gamma": 0.5,
+      "g2_analytic": "0.5244645467849118",
+      "g2_ode": "0.5244645467838573",
+      "abs_diff": "1.05454e-12"
+    },
+    {
+      "d": 0.0,
+      "u": 1.0,
+      "tau_gamma": 2.0,
+      "g2_analytic": "0.699788200446864",
+      "g2_ode": "0.6997882004435582",
+      "abs_diff": "3.30584e-12"
+    },
+    {
+      "d": -0.5,
+      "u": 0.5,
+      "tau_gamma": 1.0,
+      "g2_analytic": "0.6931576851558962",
+      "g2_ode": "0.6931576851547504",
+      "abs_diff": "1.14581e-12"
+    },
+    {
+      "d": -0.5,
+      "u": 2.0,
+      "tau_gamma": 1.5,
+      "g2_analytic": "0.5457083051419401",
+      "g2_ode": "0.5457083051414407",
+      "abs_diff": "4.99453e-13"
+    },
+    {
+      "d": 0.3,
+      "u": 1.0,
+      "tau_gamma": 0.8,
+      "g2_analytic": "1.213031708862843",
+      "g2_ode": "1.213031708858376",
+      "abs_diff": "4.46778e-12"
+    }
+  ],
+  "max_qrt_abs_diff": "4.4677835e-12",
+  "erfcx_vs_quad_checks": [
+    {
+      "d": 0.0,
+      "u": 1.0,
+      "sigma_gamma": 0.5,
+      "g2_erfcx": "0.5215546288249272304",
+      "g2_quad": "0.5215546288249272304",
+      "abs_diff": "0.0"
+    },
+    {
+      "d": 0.0,
+      "u": 1.0,
+      "sigma_gamma": 5.0,
+      "g2_erfcx": "0.79425664221385567657",
+      "g2_quad": "0.79425664221385567657",
+      "abs_diff": "0.0"
+    },
+    {
+      "d": -0.5,
+      "u": 0.05,
+      "sigma_gamma": 1.0,
+      "g2_erfcx": "0.9584973452870875339",
+      "g2_quad": "0.9584973452870875339",
+      "abs_diff": "1.05422e-81"
+    },
+    {
+      "d": -0.3090169943749474,
+      "u": 1.0,
+      "sigma_gamma": 2.0,
+      "g2_erfcx": "0.5775025862465271448",
+      "g2_quad": "0.5775025862465271448",
+      "abs_diff": "0.0"
+    }
+  ],
+  "max_quad_abs_diff": "1.0542198e-81",
+  "overshoot_scan": [
+    {
+      "u": 0.05,
+      "d_opt": "-0.48765622559356",
+      "g2_true_0": "0.95123437744064",
+      "rows": [
+        {
+          "sigma_gamma": 0.0,
+          "g2_meas": "0.95123437744064",
+          "visibility_retained": "1.0",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 0.1,
+          "g2_meas": "0.95134981826851",
+          "visibility_retained": "0.997632741636",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 0.25,
+          "g2_meas": "0.95189909505275",
+          "visibility_retained": "0.986369135116",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 0.5,
+          "g2_meas": "0.95355418223561",
+          "visibility_retained": "0.952429505188",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 1.0,
+          "g2_meas": "0.95832668666725",
+          "visibility_retained": "0.854563340846",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 2.0,
+          "g2_meas": "0.96836709483637",
+          "visibility_retained": "0.64867223063",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 5.0,
+          "g2_meas": "0.98453229039988",
+          "visibility_retained": "0.317184704887",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 10.0,
+          "g2_meas": "0.99213385940404",
+          "visibility_retained": "0.161305037917",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 30.0,
+          "g2_meas": "0.99737378660401",
+          "visibility_retained": "0.0538537858876",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 80.0,
+          "g2_meas": "0.99901511758626",
+          "visibility_retained": "0.0201962440353",
+          "flipped_to_bunching": false
+        }
+      ]
+    },
+    {
+      "u": 0.5,
+      "d_opt": "-0.39038820320221",
+      "g2_true_0": "0.60961179679779",
+      "rows": [
+        {
+          "sigma_gamma": 0.0,
+          "g2_meas": "0.60961179679779",
+          "visibility_retained": "1.0",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 0.1,
+          "g2_meas": "0.61052805952917",
+          "visibility_retained": "0.997652944623",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 0.25,
+          "g2_meas": "0.61482962714318",
+          "visibility_retained": "0.986634252002",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 0.5,
+          "g2_meas": "0.62756158051769",
+          "visibility_retained": "0.954020681023",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 1.0,
+          "g2_meas": "0.66355019524619",
+          "visibility_retained": "0.861833943736",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 2.0,
+          "g2_meas": "0.73881934591973",
+          "visibility_retained": "0.669028039111",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 5.0,
+          "g2_meas": "0.8659636451762",
+          "visibility_retained": "0.343341201718",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 10.0,
+          "g2_meas": "0.93065508249152",
+          "visibility_retained": "0.177630668498",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 30.0,
+          "g2_meas": "0.97673115304037",
+          "visibility_retained": "0.0596043803803",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 80.0,
+          "g2_meas": "0.99126932281996",
+          "visibility_retained": "0.0223640906883",
+          "flipped_to_bunching": false
+        }
+      ]
+    },
+    {
+      "u": 1.0,
+      "d_opt": "-0.30901699437495",
+      "g2_true_0": "0.38196601125011",
+      "rows": [
+        {
+          "sigma_gamma": 0.0,
+          "g2_meas": "0.38196601125011",
+          "visibility_retained": "1.0",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 0.1,
+          "g2_meas": "0.38340824858591",
+          "visibility_retained": "0.997666410971",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 0.25,
+          "g2_meas": "0.39011712794357",
+          "visibility_retained": "0.986811216144",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 0.5,
+          "g2_meas": "0.40972326493883",
+          "visibility_retained": "0.955087820097",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 1.0,
+          "g2_meas": "0.46429329486679",
+          "visibility_retained": "0.866791656907",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 2.0,
+          "g2_meas": "0.57750258624653",
+          "visibility_retained": "0.683615175612",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 5.0,
+          "g2_meas": "0.77445693765731",
+          "visibility_retained": "0.364936340797",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 10.0,
+          "g2_meas": "0.88112476718978",
+          "visibility_retained": "0.192344167107",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 30.0,
+          "g2_meas": "0.95983550160033",
+          "visibility_retained": "0.0649875235518",
+          "flipped_to_bunching": false
+        },
+        {
+          "sigma_gamma": 80.0,
+          "g2_meas": "0.98491856668858",
+          "visibility_retained": "0.0244022716969",
+          "flipped_to_bunching": false
+        }
+      ]
+    }
+  ],
+  "device_jitter_atlas": [
+    {
+      "name": "GaAs fiber cavity (Schnuriger 2026)",
+      "source": "arXiv:2603.23002",
+      "gamma_ueV": 16.7,
+      "tau_p_ps": "39.4138896378",
+      "u_bench": 0.0834,
+      "jitter_rows": [
+        {
+          "sigma_HBT_ps": 5.0,
+          "FWHM_IRF_ps": "11.7741",
+          "gamma_sigma": "0.1268588319",
+          "ret_d0": "0.9963571725",
+          "ret_d_opt": "0.9962494716",
+          "g2_meas_d_opt": "0.92030532217825"
+        },
+        {
+          "sigma_HBT_ps": 15.0,
+          "FWHM_IRF_ps": "35.3223",
+          "gamma_sigma": "0.3805764957",
+          "ret_d0": "0.972835616",
+          "ret_d_opt": "0.970659803",
+          "g2_meas_d_opt": "0.92235236004721"
+        },
+        {
+          "sigma_HBT_ps": 30.0,
+          "FWHM_IRF_ps": "70.6446",
+          "gamma_sigma": "0.7611529914",
+          "ret_d0": "0.9161018901",
+          "ret_d_opt": "0.9046674764",
+          "g2_meas_d_opt": "0.92763139642547"
+        },
+        {
+          "sigma_HBT_ps": 50.0,
+          "FWHM_IRF_ps": "117.741",
+          "gamma_sigma": "1.268588319",
+          "ret_d0": "0.8286964041",
+          "ret_d_opt": "0.797627176",
+          "g2_meas_d_opt": "0.93619405316858"
+        }
+      ]
+    },
+    {
+      "name": "GaAs fiber cavity (Delteil 2019, nominal)",
+      "source": "arXiv:1805.04020",
+      "gamma_ueV": 60.0,
+      "tau_p_ps": "10.9701992825",
+      "u_bench": 0.05,
+      "jitter_rows": [
+        {
+          "sigma_HBT_ps": 5.0,
+          "FWHM_IRF_ps": "11.7741",
+          "gamma_sigma": "0.4557802344",
+          "ret_d0": "0.963058689",
+          "ret_d_opt": "0.9595084389",
+          "g2_meas_d_opt": "0.9532089736249"
+        },
+        {
+          "sigma_HBT_ps": 15.0,
+          "FWHM_IRF_ps": "35.3223",
+          "gamma_sigma": "1.367340703",
+          "ret_d0": "0.811761263",
+          "ret_d_opt": "0.7754444689",
+          "g2_meas_d_opt": "0.96218496771533"
+        },
+        {
+          "sigma_HBT_ps": 30.0,
+          "FWHM_IRF_ps": "70.6446",
+          "gamma_sigma": "2.734681406",
+          "ret_d0": "0.6109595971",
+          "ret_d_opt": "0.5294044299",
+          "g2_meas_d_opt": "0.97418326339236"
+        },
+        {
+          "sigma_HBT_ps": 50.0,
+          "FWHM_IRF_ps": "117.741",
+          "gamma_sigma": "4.557802344",
+          "ret_d0": "0.4408845059",
+          "ret_d_opt": "0.3456528913",
+          "g2_meas_d_opt": "0.98314402156819"
+        }
+      ]
+    },
+    {
+      "name": "MoSe2 bare cavity (Emmanuele 2020)",
+      "source": "arXiv:1910.14636",
+      "gamma_ueV": 400.0,
+      "tau_p_ps": "1.64552989238",
+      "u_bench": 0.05,
+      "jitter_rows": [
+        {
+          "sigma_HBT_ps": 5.0,
+          "FWHM_IRF_ps": "11.7741",
+          "gamma_sigma": "3.038534896",
+          "ret_d0": "0.5758137807",
+          "ret_d_opt": "0.4889660153",
+          "g2_meas_d_opt": "0.97615526785269"
+        },
+        {
+          "sigma_HBT_ps": 15.0,
+          "FWHM_IRF_ps": "35.3223",
+          "gamma_sigma": "9.115604687",
+          "ret_d0": "0.248740487",
+          "ret_d_opt": "0.176843604",
+          "g2_meas_d_opt": "0.9913761115558"
+        },
+        {
+          "sigma_HBT_ps": 30.0,
+          "FWHM_IRF_ps": "70.6446",
+          "gamma_sigma": "18.23120937",
+          "ret_d0": "0.1293898708",
+          "ret_d_opt": "0.08860254732",
+          "g2_meas_d_opt": "0.99567924161973"
+        },
+        {
+          "sigma_HBT_ps": 50.0,
+          "FWHM_IRF_ps": "117.741",
+          "gamma_sigma": "30.38534896",
+          "ret_d0": "0.07835565449",
+          "ret_d_opt": "0.05317090925",
+          "g2_meas_d_opt": "0.99740708750825"
+        }
+      ]
+    },
+    {
+      "name": "MoSe2 SiN PhC LP (Wang 2026)",
+      "source": "arXiv:2411.16635",
+      "gamma_ueV": 1800.0,
+      "tau_p_ps": "0.365673309417",
+      "u_bench": 0.05,
+      "jitter_rows": [
+        {
+          "sigma_HBT_ps": 5.0,
+          "FWHM_IRF_ps": "11.7741",
+          "gamma_sigma": "13.67340703",
+          "ret_d0": "0.1706630645",
+          "ret_d_opt": "0.1180965654",
+          "g2_meas_d_opt": "0.99424094746385"
+        },
+        {
+          "sigma_HBT_ps": 15.0,
+          "FWHM_IRF_ps": "35.3223",
+          "gamma_sigma": "41.02022109",
+          "ret_d0": "0.05818090532",
+          "ret_d_opt": "0.03938703203",
+          "g2_meas_d_opt": "0.9980792668622"
+        },
+        {
+          "sigma_HBT_ps": 30.0,
+          "FWHM_IRF_ps": "70.6446",
+          "gamma_sigma": "82.04044219",
+          "ret_d0": "0.02915487483",
+          "ret_d_opt": "0.01969394628",
+          "g2_meas_d_opt": "0.99903961244894"
+        },
+        {
+          "sigma_HBT_ps": 50.0,
+          "FWHM_IRF_ps": "117.741",
+          "gamma_sigma": "136.7340703",
+          "ret_d0": "0.01750122675",
+          "ret_d_opt": "0.01181641508",
+          "g2_meas_d_opt": "0.9994237651622"
+        }
+      ]
+    },
+    {
+      "name": "MoSe2 trion-pol mid (Emmanuele 2020)",
+      "source": "arXiv:1910.14636",
+      "gamma_ueV": 4000.0,
+      "tau_p_ps": "0.164552989238",
+      "u_bench": 0.05,
+      "jitter_rows": [
+        {
+          "sigma_HBT_ps": 5.0,
+          "FWHM_IRF_ps": "11.7741",
+          "gamma_sigma": "30.38534896",
+          "ret_d0": "0.07835565449",
+          "ret_d_opt": "0.05317090925",
+          "g2_meas_d_opt": "0.99740708750825"
+        },
+        {
+          "sigma_HBT_ps": 15.0,
+          "FWHM_IRF_ps": "35.3223",
+          "gamma_sigma": "91.15604687",
+          "ret_d0": "0.02624308116",
+          "ret_d_opt": "0.01772457315",
+          "g2_meas_d_opt": "0.99913565015579"
+        },
+        {
+          "sigma_HBT_ps": 30.0,
+          "FWHM_IRF_ps": "70.6446",
+          "gamma_sigma": "182.3120937",
+          "ret_d0": "0.01312745462",
+          "ret_d_opt": "0.008862319728",
+          "g2_meas_d_opt": "0.99956782346114"
+        },
+        {
+          "sigma_HBT_ps": 50.0,
+          "FWHM_IRF_ps": "117.741",
+          "gamma_sigma": "303.8534896",
+          "ret_d0": "0.007877230814",
+          "ret_d_opt": "0.005317395937",
+          "g2_meas_d_opt": "0.99974069387673"
+        }
+      ]
+    },
+    {
+      "name": "WS2 2s bare exciton (Shang 2025, 4K)",
+      "source": "10.1038/s41467-025-65305-x",
+      "gamma_ueV": 6500.0,
+      "tau_p_ps": "0.101263377992",
+      "u_bench": 0.05,
+      "jitter_rows": [
+        {
+          "sigma_HBT_ps": 5.0,
+          "FWHM_IRF_ps": "11.7741",
+          "gamma_sigma": "49.37619206",
+          "ret_d0": "0.04837898004",
+          "ret_d_opt": "0.03272184976",
+          "g2_meas_d_opt": "0.99840429862537"
+        },
+        {
+          "sigma_HBT_ps": 15.0,
+          "FWHM_IRF_ps": "35.3223",
+          "gamma_sigma": "148.1285762",
+          "ret_d0": "0.01615561702",
+          "ret_d_opt": "0.01090746359",
+          "g2_meas_d_opt": "0.99946809074729"
+        },
+        {
+          "sigma_HBT_ps": 30.0,
+          "FWHM_IRF_ps": "70.6446",
+          "gamma_sigma": "296.2571523",
+          "ret_d0": "0.008079188371",
+          "ret_d_opt": "0.005453739301",
+          "g2_meas_d_opt": "0.99973404500773"
+        },
+        {
+          "sigma_HBT_ps": 50.0,
+          "FWHM_IRF_ps": "117.741",
+          "gamma_sigma": "493.7619206",
+          "ret_d0": "0.004847689737",
+          "ret_d_opt": "0.003272244528",
+          "g2_meas_d_opt": "0.99984042695842"
+        }
+      ]
+    },
+    {
+      "name": "WS2 1s bare exciton (Shang 2025, 4K)",
+      "source": "10.1038/s41467-025-65305-x",
+      "gamma_ueV": 7900.0,
+      "tau_p_ps": "0.0833179692343",
+      "u_bench": 0.05,
+      "jitter_rows": [
+        {
+          "sigma_HBT_ps": 5.0,
+          "FWHM_IRF_ps": "11.7741",
+          "gamma_sigma": "60.01106419",
+          "ret_d0": "0.03983168744",
+          "ret_d_opt": "0.02692321328",
+          "g2_meas_d_opt": "0.99868707274287"
+        },
+        {
+          "sigma_HBT_ps": 15.0,
+          "FWHM_IRF_ps": "35.3223",
+          "gamma_sigma": "180.0331926",
+          "ret_d0": "0.01329357402",
+          "ret_d_opt": "0.008974500713",
+          "g2_meas_d_opt": "0.99956235288556"
+        },
+        {
+          "sigma_HBT_ps": 30.0,
+          "FWHM_IRF_ps": "70.6446",
+          "gamma_sigma": "360.0663851",
+          "ret_d0": "0.006647555774",
+          "ret_d_opt": "0.004487254512",
+          "g2_meas_d_opt": "0.99978117624015"
+        },
+        {
+          "sigma_HBT_ps": 50.0,
+          "FWHM_IRF_ps": "117.741",
+          "gamma_sigma": "600.1106419",
+          "ret_d0": "0.003988631901",
+          "ret_d_opt": "0.002692353234",
+          "g2_meas_d_opt": "0.99986870571839"
+        }
+      ]
+    }
+  ]
+}

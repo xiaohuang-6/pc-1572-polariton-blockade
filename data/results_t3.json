@@ -1,0 +1,201 @@
+{
+  "theorem": "T3_dissipative_biexciton_and_unconventional_blockade_controls",
+  "symbolic": {
+    "U_eff_biexciton": "U - g_b**2/(-2*Delta + Delta_b - I*gamma_b/2)",
+    "g2_dissipative_resonant_U0": "(2*g_b**2/(gamma*gamma_b) + 1)**(-2)",
+    "cooperativity_definition": "C_b = 2 * g_b^2 / (gamma * gamma_b)  (for <b|H|2> = g_b)",
+    "liew_savona_exact_U_complex": "-4*(-d_s - I/2)**3/(j_s**2 + 2*(-d_s - I/2)**2)",
+    "liew_savona_threshold": "J > gamma / sqrt(2) (exact: biquadratic 4 d^4 + (6 j^2 + 2) d^2 + (1 - 2 j^2)/4 = 0)",
+    "liew_savona_d_opt_repulsive": "-sqrt(-3*j_s**2 + sqrt(9*j_s**4 + 8*j_s**2) - 1)/2",
+    "liew_savona_large_J_Delta_opt": "+/- 1/(2*sqrt(3)) * gamma (negative for U > 0)"
+  },
+  "dissipative_lindblad_16x16_checks": [
+    {
+      "Delta": 0.0,
+      "U": 0.0,
+      "Delta_b": 0.0,
+      "g_b": 1.0,
+      "gamma_b": 2.0,
+      "C_b": "1.00000000000",
+      "g2_closed_form": "0.250000000000000000",
+      "g2_lindblad_16x16": "0.250000000001442308",
+      "abs_diff": "1.44231e-12"
+    },
+    {
+      "Delta": 0.0,
+      "U": 0.0,
+      "Delta_b": 0.0,
+      "g_b": 0.5,
+      "gamma_b": 5.0,
+      "C_b": "0.100000000000",
+      "g2_closed_form": "0.826446280991735537",
+      "g2_lindblad_16x16": "0.826446280988900553",
+      "abs_diff": "2.83498e-12"
+    },
+    {
+      "Delta": 0.5,
+      "U": 0.0,
+      "Delta_b": 0.0,
+      "g_b": 2.0,
+      "gamma_b": 20.0,
+      "C_b": "0.400000000000",
+      "g2_closed_form": "0.696551724137931034",
+      "g2_lindblad_16x16": "0.696551724137384763",
+      "abs_diff": "5.46271e-13"
+    },
+    {
+      "Delta": -0.5,
+      "U": 0.2,
+      "Delta_b": 0.0,
+      "g_b": 0.8,
+      "gamma_b": 10.0,
+      "C_b": "0.128000000000",
+      "g2_closed_form": "0.756764308666697713",
+      "g2_lindblad_16x16": "0.756764308665699966",
+      "abs_diff": "9.97747e-13"
+    },
+    {
+      "Delta": 0.0,
+      "U": 0.0,
+      "Delta_b": -1.0,
+      "g_b": 1.0,
+      "gamma_b": 4.0,
+      "C_b": "0.500000000000",
+      "g2_closed_form": "0.500000000000000000",
+      "g2_lindblad_16x16": "0.500000000000641292",
+      "abs_diff": "6.41292e-13"
+    }
+  ],
+  "max_dissipative_diff": "2.8349845e-12",
+  "kerr_vs_dissipative_plateau_g2_0p92": {
+    "matched_u_kerr": "0.083405765623",
+    "matched_C_b": "0.042572070285",
+    "matched_g_b_at_gamma_b_20": "0.652472760239",
+    "table": [
+      {
+        "Delta_over_gamma": -2.0,
+        "g2_kerr_matched": "0.9618538578",
+        "g2_dissipative_matched": "1.0025049458",
+        "kerr_sign": -1
+      },
+      {
+        "Delta_over_gamma": -1.0,
+        "g2_kerr_matched": "0.9362279732",
+        "g2_dissipative_matched": "0.9899295861",
+        "kerr_sign": -1
+      },
+      {
+        "Delta_over_gamma": -0.5,
+        "g2_kerr_matched": "0.9200613641",
+        "g2_dissipative_matched": "0.9626188841",
+        "kerr_sign": -1
+      },
+      {
+        "Delta_over_gamma": -0.25,
+        "g2_kerr_matched": "0.9325836841",
+        "g2_dissipative_matched": "0.9365987270",
+        "kerr_sign": -1
+      },
+      {
+        "Delta_over_gamma": 0.0,
+        "g2_kerr_matched": "0.9930915371",
+        "g2_dissipative_matched": "0.9200000000",
+        "kerr_sign": -1
+      },
+      {
+        "Delta_over_gamma": 0.25,
+        "g2_kerr_matched": "1.0651435343",
+        "g2_dissipative_matched": "0.9365987270",
+        "kerr_sign": 1
+      },
+      {
+        "Delta_over_gamma": 0.5,
+        "g2_kerr_matched": "1.0868708772",
+        "g2_dissipative_matched": "0.9626188841",
+        "kerr_sign": 1
+      },
+      {
+        "Delta_over_gamma": 1.0,
+        "g2_kerr_matched": "1.0699001138",
+        "g2_dissipative_matched": "0.9899295861",
+        "kerr_sign": 1
+      },
+      {
+        "Delta_over_gamma": 2.0,
+        "g2_kerr_matched": "1.0404101167",
+        "g2_dissipative_matched": "1.0025049458",
+        "kerr_sign": 1
+      }
+    ]
+  },
+  "liew_savona_table": [
+    {
+      "J_over_gamma": 0.8,
+      "Delta_opt_over_gamma": "-0.1090388904916787",
+      "U_opt_over_gamma": "1.965643268328999",
+      "pure_dephasing_g2": null
+    },
+    {
+      "J_over_gamma": 1.0,
+      "Delta_opt_over_gamma": "-0.1754320563762938",
+      "U_opt_over_gamma": "0.8987569549350655",
+      "pure_dephasing_g2": null
+    },
+    {
+      "J_over_gamma": 2.0,
+      "Delta_opt_over_gamma": "-0.2581177838805375",
+      "U_opt_over_gamma": "0.1941967274792646",
+      "pure_dephasing_g2": {
+        "0.0": "4.880389628704756e-10",
+        "0.01": "0.3460372111877557",
+        "0.05": "1.172903527889248",
+        "0.1": "1.632484770631543",
+        "0.5": "2.093066182678541",
+        "1.0": "2.005665022973839"
+      }
+    },
+    {
+      "J_over_gamma": 3.0,
+      "Delta_opt_over_gamma": "-0.2747468817702084",
+      "U_opt_over_gamma": "0.08568778914234143",
+      "pure_dephasing_g2": {
+        "0.0": "1.213628130999907e-9",
+        "0.01": "0.568807549035372",
+        "0.05": "1.584576872683953",
+        "0.1": "1.986270137967979",
+        "0.5": "2.25050994625916",
+        "1.0": "2.158614576676484"
+      }
+    },
+    {
+      "J_over_gamma": 5.0,
+      "Delta_opt_over_gamma": "-0.28358755807014",
+      "U_opt_over_gamma": "0.03079927336334214",
+      "pure_dephasing_g2": {
+        "0.0": "3.853155571155496e-9",
+        "0.01": "1.069364256376722",
+        "0.05": "2.103401791239747",
+        "0.1": "2.333932512408822",
+        "0.5": "2.3430605568617",
+        "1.0": "2.228743854183464"
+      }
+    },
+    {
+      "J_over_gamma": 10.0,
+      "Delta_opt_over_gamma": "-0.287394966199511",
+      "U_opt_over_gamma": "0.007698117468104535",
+      "pure_dephasing_g2": null
+    }
+  ],
+  "control_falsification_signatures": {
+    "detuning_antisymmetry_kerr": "g2(Delta)-1 changes sign strictly once at Delta = +U/4",
+    "detuning_plateau_dissipative": "g2(Delta) < 1 across core |Delta| <= 0.5*gamma on both sides of Delta=0 for gamma_b >> gamma (tiny dispersive Re(U_eff) tail can cross > 1 at larger blue detuning)",
+    "hopfield_scaling": {
+      "exchange_Kerr": "|X|^4",
+      "PSF_saturation": "|X|^3 |C|",
+      "bare_cavity_background": "|X|^0"
+    },
+    "gate_weak_coupling": "Collapse of Rabi splitting drives U_LP -> 0 and g2(0) -> 1 (charge-doped control)",
+    "drive_power_saturation": "EID/reservoir broadening pushes g2(0) -> 1 as n_bar grows past gamma/U"
+  }
+}

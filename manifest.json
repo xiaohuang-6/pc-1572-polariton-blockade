@@ -1,0 +1,30 @@
+{
+  "schema": "pc-1572-manifest/1",
+  "file_count": 24,
+  "files": {
+    "LICENSE": "7ab0c138917b490f5bdfc290ab369e7b0044fde79a7f053b7d71ef98d418f5b0",
+    "README.md": "67fd4d0373fd6a42decf6bc7e7f913666969c3405de00225b13340ca469295cb",
+    "data/audit_inputs.json": "287e45f4bd240bfebfcd47ded105fbe05f4bb3eda04bbd0adbe436dba5f18d53",
+    "data/audit_report.json": "b3d904e4f86eebf7735aa832e7b4d913083790fb23fd3da2700b92c1f941f694",
+    "data/crosscheck.json": "55107b48b3f7b7ea634fe2b13ab08367c2cd8cff4d83d053bd82271277534e2f",
+    "data/results_t1.json": "4e508dec97ddeb02ad09b6b532ff4aefa181bd04d743d99bf7aa4a76b45a1f28",
+    "data/results_t2.json": "952b157916b493c2ef3b595ea69acacd945a163f36bd577fc64aaee107cb10b3",
+    "data/results_t3.json": "baf2d9249f067f1f84945639501d89c0466f1776914febceef10ee91ab285c7e",
+    "data/results_t4.json": "2e618b8b1ce952063b1ddef6aee25347892963ce4acb480631adab9818007e05",
+    "data/results_t5.json": "1193efb30bc81b8720acf989bd52ef4df2b8937dbd6c862ca432ca1437fcdf45",
+    "data/tamper_report.json": "636bae442996320896480c2d21a753cb28625fc66378bccdcc95418b8f675834",
+    "log.md": "e7b27ff2526f9fbf986738fec67c455ec5fa72601a9277a843e5f0b081c5f043",
+    "proof.md": "e382ceb50e421ca2d3b773485673865a38ea560deae5090b3485dee38cdd5c8e",
+    "scripts/audit_literature.py": "2077736893e816399c3ba6f45d2adbecfecd02305e424b25f3688c372b306d33",
+    "scripts/compare_cpp.py": "cca5f02a12ef8ac0d5e40fb4356695a2863eabb2704b9f20249ca3d8534a82b2",
+    "scripts/crosscheck.cpp": "0ff91776f48da93c65e30ae5f9433899913172d7058d203216294eb525cf7285",
+    "scripts/prove_theorem_1.py": "4de347e57109422f00ea11f26b04b9c60d9c64d2f775dec9831bad4292dabb76",
+    "scripts/prove_theorem_2.py": "cfab8c71a45d03fdf3fb19736d528e1eae2b041d9c4e7dac6145ada4e29c08bf",
+    "scripts/prove_theorem_3.py": "be285401ee86936acd122134848ee99fd4da9e783753e0fc45dfacd1274545b8",
+    "scripts/prove_theorem_4.py": "052f2dfe969186aa669ea6b4e91aa9699b70d99107cbdb784bfa6897cee6cf49",
+    "scripts/prove_theorem_5.py": "f3799e4d89b569435cb53fdf6a33a3a1bf4be09d5f0ba8a6a630311af3f53092",
+    "scripts/tamper_tests.py": "b857bebd8b9cec543b39a17dd6f64a3df35cc9942d60d33b817a6883a8994c53",
+    "trace/events.jsonl": "d8fe7a98f6d5f2f535c0ab8200a76aa0acafd61011c51b7691fd866f9f65d3ce",
+    "verify.sh": "accc55386d06af06c5453b777c3a9bc3be27c3b9c633c8b22ade9652f92d5bd1"
+  }
+}
